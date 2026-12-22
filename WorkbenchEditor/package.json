@@ -1,0 +1,47 @@
+{
+  "name": "excalidrawz-workbench-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@codingame/monaco-vscode-api": "38.0.4",
+    "monaco-editor": "npm:@codingame/monaco-vscode-editor-api@38.0.4",
+    "vscode": "npm:@codingame/monaco-vscode-extension-api@38.0.4",
+    "@codingame/monaco-vscode-views-service-override": "38.0.4",
+    "@codingame/monaco-vscode-files-service-override": "38.0.4",
+    "@codingame/monaco-vscode-model-service-override": "38.0.4",
+    "@codingame/monaco-vscode-configuration-service-override": "38.0.4",
+    "@codingame/monaco-vscode-keybindings-service-override": "38.0.4",
+    "@codingame/monaco-vscode-theme-service-override": "38.0.4",
+    "@codingame/monaco-vscode-textmate-service-override": "38.0.4",
+    "@codingame/monaco-vscode-languages-service-override": "38.0.4",
+    "@codingame/monaco-vscode-extensions-service-override": "38.0.4",
+    "@codingame/monaco-vscode-storage-service-override": "38.0.4",
+    "@codingame/monaco-vscode-lifecycle-service-override": "38.0.4",
+    "@codingame/monaco-vscode-environment-service-override": "38.0.4",
+    "@codingame/monaco-vscode-working-copy-service-override": "38.0.4",
+    "@codingame/monaco-vscode-log-service-override": "38.0.4",
+    "@codingame/monaco-vscode-notifications-service-override": "38.0.4",
+    "@codingame/monaco-vscode-quickaccess-service-override": "38.0.4",
+    "@codingame/monaco-vscode-extension-gallery-service-override": "38.0.4",
+    "@codingame/monaco-vscode-preferences-service-override": "38.0.4",
+    "@codingame/monaco-vscode-markers-service-override": "38.0.4",
+    "@codingame/monaco-vscode-workspace-trust-service-override": "38.0.4",
+    "@codingame/monaco-vscode-editor-service-override": "38.0.4",
+    "@codingame/monaco-vscode-search-service-override": "38.0.4",
+    "@codingame/monaco-vscode-theme-defaults-default-extension": "38.0.4",
+    "@codingame/monaco-vscode-all-language-default-extensions": "38.0.4",
+    "@codingame/monaco-vscode-markdown-language-features-default-extension": "38.0.4",
+    "@codingame/monaco-vscode-markdown-math-default-extension": "38.0.4",
+    "@codingame/monaco-vscode-json-language-features-default-extension": "38.0.4",
+    "@codingame/monaco-vscode-configuration-editing-default-extension": "38.0.4",
+    "@codingame/monaco-vscode-media-preview-default-extension": "38.0.4"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "typescript": "^5.9.0"
+  }
+}

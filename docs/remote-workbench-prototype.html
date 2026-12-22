@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH-iPad 远程工作台 · 交互原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e9ee}
+a{color:#4f4bc4}a:hover{color:#3a36a0}
+button{font-family:inherit}
+.dotgrid{background-color:#fcfcfd;background-image:radial-gradient(#d4d4dc 1px,transparent 1px);background-size:20px 20px}
+.hatch{background:repeating-linear-gradient(135deg,#ececf1 0 12px,#f6f6f9 12px 24px)}
+@keyframes dcpulse{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.dot1,.dot2,.dot3{animation:dcpulse 1.2s infinite}
+.dot2{animation-delay:.15s}
+.composer:focus-within{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--ring)}
+.composer textarea:focus{outline:none}
+.composer textarea::placeholder{color:#8e8e93}
+@media (prefers-reduced-motion: reduce){[data-anim]{transition:none!important}}
+.dot3{animation-delay:.3s}
+html,body{min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif}
+#topbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px 16px;font-size:13px;color:#45454c}
+#topbar b{color:#1c1c1e;font-size:14px}
+#topbar .grow{flex:1}
+#topbar button{height:32px;padding:0 12px;border:1px solid #d8d8de;border-radius:8px;background:#fff;color:#1c1c1e;font-size:13px;cursor:pointer}
+#topbar .swatch{width:32px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#topbar .swatch span{width:16px;height:16px;border-radius:50%}
+#topbar .swatch[aria-pressed=true]{border:2px solid #1c1c1e}
+#stage{margin:0 auto 16px;position:relative}
+#board{width:1376px;height:1032px;transform-origin:0 0;position:absolute;left:0;top:0;border-radius:20px;box-shadow:0 12px 40px rgba(20,20,30,0.18)}
+</style>
+</head>
+<body>
+<div id="topbar">
+<b>DSH-iPad 远程工作台 · 交互原型</b>
+<span>iPad 横屏 1376 × 1032 · 数据均为虚构</span>
+<span class="grow"></span>
+<span>主题色</span>
+<button class="swatch" data-color="#6965db" aria-pressed="true" aria-label="紫色"><span style="background:#6965db"></span></button>
+<button class="swatch" data-color="#0a66c2" aria-pressed="false" aria-label="蓝色"><span style="background:#0a66c2"></span></button>
+<button class="swatch" data-color="#1f7a3d" aria-pressed="false" aria-label="绿色"><span style="background:#1f7a3d"></span></button>
+<button id="fit-toggle" type="button">按实际大小显示</button>
+<button id="reset" type="button">重新开始</button>
+</div>
+<div id="stage"><div id="board"></div></div>
+<template id="tpl">
+<div style="width: 1376px; height: 1032px; position: relative; overflow: hidden; border-radius: 20px; background: #ffffff; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.45; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; display: flex">
+
+<aside aria-label="侧边栏" style="width: 284px; flex: none; background: #f4f4f6; border-right: 1px solid #e3e3e8; display: flex; flex-direction: column; min-height: 0">
+<div style="padding: 16px 12px 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 4px; height: 28px">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">工作台</div>
+<span style="font-size: 12px; color: #45454c; background: #e4e4e9; border-radius: 6px; padding: 2px 8px">DSH-iPad</span>
+<button onClick="{{ openExt }}" aria-label="扩展" style="margin-left: auto; height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid #e3e3e8; border-radius: 8px; background: #ffffff; color: #1c1c1e; font-size: 12.5px; font-weight: 600; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"></path></svg>扩展 {{ extCount }}</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #e4e4e9; border-radius: 10px">
+<button onClick="{{ segToFiles }}" aria-pressed="{{ segFiles }}" style="height: 40px; border: 0; border-radius: 8px; background: {{ segFilesBg }}; box-shadow: {{ segFilesShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">文件</button>
+<button onClick="{{ segToHosts }}" aria-pressed="{{ segHosts }}" style="height: 40px; border: 0; border-radius: 8px; background: {{ segHostsBg }}; box-shadow: {{ segHostsShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">主机</button>
+<button onClick="{{ segToCanvas }}" aria-pressed="{{ segCanvas }}" style="height: 40px; border: 0; border-radius: 8px; background: {{ segCanvasBg }}; box-shadow: {{ segCanvasShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">画布</button>
+</div>
+</div>
+
+<sc-if value="{{ segFiles }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="margin: 4px 12px 8px; padding: 6px 12px 12px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 12px; display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{ toggleHostMenu }}" aria-expanded="{{ hostMenu }}" aria-label="切换主机，当前是 {{ cur.name }}" style="min-height: 52px; width: 100%; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; color: #1c1c1e; font-size: 15px; text-align: left; cursor: pointer">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: {{ accentSoft }}; color: {{ accentText }}; display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{ cur.isLocal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{ cur.isRemote }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ cur.name }}</span><sc-if value="{{ hasOtherFresh }}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 11px; font-weight: 700; color: {{ accentText }}; background: {{ accentSoft }}; border-radius: 6px; padding: 2px 6px; white-space: nowrap">{{ otherFreshText }}</span></sc-if></span>
+<span style="display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; color: #5f5f66"><span style="width: 7px; height: 7px; flex: none; border-radius: 50%; background: {{ cur.dot }}"></span><span style="flex: none; color: #45454c">{{ cur.statusShort }}</span><span style="flex: none" aria-hidden="true">·</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ cur.addr }}</span></span>
+</span>
+<span style="display: flex; color: #6e6e75"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"></path></svg></span>
+</button>
+<sc-if value="{{ cur.hasRoutes }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ toggleRouteMenu }}" aria-expanded="{{ routeMenu }}" style="min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #e3e3e8; border-radius: 10px; background: #f9f9fb; color: #1c1c1e; font-size: 14px; text-align: left; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M8 16.5c6-1 2-8 8-9"></path></svg>
+<span style="flex: 1">路线：{{ routeLabel }}</span>
+<span style="font-size: 13px; color: #5f5f66">切换</span>
+</button>
+</sc-if>
+<sc-if value="{{ cur.isLocal }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #5f5f66">存在这台 iPad 上，不需要网络。Agent 写的草稿、画的画布、下载的文件都放在这里。</div></sc-if>
+<sc-if value="{{ cur.isPlainRemote }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #5f5f66">路线：局域网直连</div></sc-if>
+<sc-if value="{{ cur.isRemote }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 600; color: #5f5f66">Agent 权限</div>
+<div role="radiogroup" aria-label="Agent 权限" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #ececf0; border-radius: 9px">
+<sc-for list="{{ accessItems }}" as="ac" hint-placeholder-count="3"><button role="radio" aria-checked="{{ ac.on }}" onClick="{{ ac.pick }}" style="height: 40px; border: 0; border-radius: 7px; background: {{ ac.bg }}; box-shadow: {{ ac.shadow }}; color: #1c1c1e; font-size: 12.5px; font-weight: 600; cursor: pointer">{{ ac.label }}</button></sc-for>
+</div>
+<div style="font-size: 12.5px; color: #5f5f66">{{ accessDetail }}</div>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 16px">
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="10">
+<sc-if value="{{ row.isHeader }}" hint-placeholder-val="{{ false }}">
+<div style="padding: {{ row.pad }}; font-size: 12px; font-weight: 600; color: #5f5f66; letter-spacing: 0.04em">{{ row.label }}</div>
+</sc-if>
+<sc-if value="{{ row.isNote }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px; font-size: 14px; color: #5f5f66">{{ row.label }}</div></sc-if>
+<sc-if value="{{ row.isItem }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ row.onClick }}" style="width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 {{ row.indent }}px; border: 0; border-radius: 8px; background: {{ row.bg }}; color: {{ row.fg }}; font-size: 15px; font-weight: {{ row.weight }}; text-align: left; cursor: pointer">
+<span style="width: 14px; flex: none; display: flex; color: #6e6e75">
+<sc-if value="{{ row.chevRight }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+<sc-if value="{{ row.chevDown }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if>
+</span>
+<span style="width: 20px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; color: {{ row.iconColor }}">
+<sc-if value="{{ row.iDir }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+<sc-if value="{{ row.iCode }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M10 12l-2 2.5 2 2.5"></path><path d="M14 12l2 2.5-2 2.5"></path></svg></sc-if>
+<sc-if value="{{ row.iMd }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg></sc-if>
+<sc-if value="{{ row.iImage }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg></sc-if>
+<sc-if value="{{ row.iPdf }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8 15h8"></path></svg></sc-if>
+<sc-if value="{{ row.iLog }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8 12h8M8 15h8M8 18h5"></path></svg></sc-if>
+<sc-if value="{{ row.iArchive }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg></sc-if>
+<sc-if value="{{ row.iCanvas }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg></sc-if>
+<sc-if value="{{ row.iDiff }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M12 6v6M9 9h6M9 16h6"></path></svg></sc-if>
+</span>
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ row.name }}</span>
+<sc-if value="{{ row.isFresh }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: {{ row.freshFg }}; background: {{ row.freshBg }}; border-radius: 6px; padding: 2px 6px">新</span></sc-if>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ segHosts }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ hostItems }}" as="h" hint-placeholder-count="3">
+<button onClick="{{ h.pick }}" aria-pressed="{{ h.isCur }}" style="width: 100%; padding: 12px; background: #ffffff; border: 1px solid {{ h.border }}; border-radius: 12px; display: flex; gap: 10px; align-items: center; text-align: left; color: #1c1c1e; font-size: 15px; cursor: pointer">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: {{ h.iconBg }}; color: {{ h.iconFg }}; display: flex; align-items: center; justify-content: center; flex: none"><sc-if value="{{ h.isLocal }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{ h.isRemote }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ h.name }}</span><sc-if value="{{ h.isCur }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: {{ h.freshFg }}; background: {{ h.freshBg }}; border-radius: 6px; padding: 2px 6px">当前</span></sc-if><sc-if value="{{ h.hasFresh }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: {{ h.freshFg }}; background: {{ h.freshBg }}; border-radius: 6px; padding: 2px 6px; white-space: nowrap">{{ h.freshText }}</span></sc-if></span>
+<span style="font-size: 13px; color: #5f5f66; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ h.addr }}</span>
+<span style="font-size: 13px; color: {{ h.noteColor }}; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{ h.dot }}"></span>{{ h.status }}</span>
+<sc-if value="{{ h.isRemote }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #45454c">{{ h.accessLine }}</span></sc-if>
+</span>
+</button>
+</sc-for>
+<button onClick="{{ openAddHost }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px dashed #c7c7cf; border-radius: 12px; background: transparent; color: #1c1c1e; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>添加主机</button>
+<p style="margin: 8px 4px 0; font-size: 13px; color: #5f5f66">点一台主机就切换到它的文件。「iPad 本机」一直在列表里，Agent 的草稿、画布和下载都放在它下面。远程主机用你已有的账户登录：私钥在 iPad 上生成，存在钥匙串里；第一次连接要核对主机指纹，之后不管走哪条路线都校验同一个指纹。每台主机可以单独设置 Agent 权限：完全访问（默认）、执行前确认、只读。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ segCanvas }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<button onClick="{{ newCanvas }}" style="min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px dashed #c7c7cf; border-radius: 12px; background: transparent; color: #1c1c1e; font-size: 15px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>新建空白画布</button>
+<sc-for list="{{ canvasItems }}" as="cv" hint-placeholder-count="2">
+<button onClick="{{ cv.open }}" style="min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 12px; text-align: left; cursor: pointer">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: {{ cv.iconBg }}; color: {{ cv.iconFg }}; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; color: #1c1c1e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ cv.name }}</span><span style="font-size: 13px; color: #5f5f66">{{ cv.meta }}</span></span>
+</button>
+</sc-for>
+<p style="margin: 8px 4px 0; font-size: 13px; color: #5f5f66">Agent 用 create_canvas 新建画布，用来画图或向你提问。你在画布上点的按钮、画的批注都会回传给 Agent。</p>
+</div>
+</sc-if>
+</aside>
+
+<main style="flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; background: #ffffff">
+<div style="height: 44px; flex: none; display: flex; align-items: stretch; background: #f4f4f6; border-bottom: 1px solid #e3e3e8; overflow-x: auto">
+<sc-for list="{{ tabItems }}" as="tb" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; flex: none; max-width: 260px; background: {{ tb.bg }}; box-shadow: {{ tb.shadow }}; border-right: 1px solid #e3e3e8">
+<button onClick="{{ tb.select }}" style="height: 44px; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 2px 0 14px; border: 0; background: transparent; color: {{ tb.fg }}; font-size: 14px; font-weight: {{ tb.weight }}; cursor: pointer">
+<span style="display: flex; color: {{ tb.iconColor }}">
+<sc-if value="{{ tb.isCanvas }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg></sc-if>
+<sc-if value="{{ tb.isFile }}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg></sc-if>
+</span>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ tb.name }}</span>
+</button>
+<button onClick="{{ tb.close }}" aria-label="{{ tb.closeLabel }}" style="width: 44px; height: 44px; flex: none; border: 0; background: transparent; color: #6e6e75; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{ hasActive }}" hint-placeholder-val="{{ true }}">
+<div style="height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 16px; border-bottom: 1px solid #ececf0">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; overflow: hidden; white-space: nowrap">
+<sc-for list="{{ crumbs }}" as="cr" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 6px; color: {{ cr.fg }}; font-weight: {{ cr.weight }}"><sc-if value="{{ cr.sep }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #6e6e75">›</span></sc-if>{{ cr.name }}</span></sc-for>
+</div>
+<sc-if value="{{ isMdTab }}"><div role="radiogroup" aria-label="Markdown 显示方式" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #e4e4e9; border-radius: 9px"><button role="radio" aria-checked="{{ mdPreview }}" onClick="{{ mdToPreview }}" style="height: 36px; padding: 0 10px; background: {{ mdPrevBg }}; box-shadow: {{ mdPrevShadow }}; border: 0; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #1c1c1e; cursor: pointer">预览</button><button role="radio" aria-checked="{{ mdSource }}" onClick="{{ mdToSource }}" style="height: 36px; padding: 0 10px; background: {{ mdSrcBg }}; box-shadow: {{ mdSrcShadow }}; border: 0; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #1c1c1e; cursor: pointer">源码</button></div></sc-if>
+<span style="font-size: 12px; color: #45454c; background: #f0f0f3; border-radius: 6px; padding: 3px 8px; white-space: nowrap">{{ activeBadge }}</span>
+<span style="font-size: 13px; color: #5f5f66; white-space: nowrap">{{ activeSize }}</span>
+<button onClick="{{ mentionActive }}" style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer; white-space: nowrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9.5 13h.01M14.5 13h.01"></path></svg>发给 Agent</button>
+<button onClick="{{ togglePanel }}" aria-label="显示或隐藏底部面板" aria-pressed="{{ panelOpen }}" style="width: 44px; height: 44px; border: 1px solid #e3e3e8; border-radius: 10px; background: {{ panelBtnBg }}; color: #1c1c1e; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 14h18"></path></svg></button>
+</div>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+
+<sc-if value="{{ showPatchBar }}">
+<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 16px; background: {{ accentSoft }}; border-bottom: 1px solid #e3e3e8; font-size: 13.5px; color: #1c1c1e">
+<span style="flex: 1; min-width: 0"><b>Agent 的改动</b> · {{ patchCount }} 处 · {{ patchNote }}</span>
+<sc-if value="{{ patchPending }}">
+<button onClick="{{ rejectPatch }}" style="height: 40px; padding: 0 14px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer">放弃</button>
+<button onClick="{{ acceptPatch }}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">接受并写入服务器</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCode }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 12px 0 24px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 21px">
+<sc-for list="{{ codeLines }}" as="ln" hint-placeholder-count="12">
+<div style="display: flex; min-height: 21px; background: {{ ln.bg }}">
+<span style="width: 52px; flex: none; padding-right: 16px; box-sizing: border-box; text-align: right; color: #6e6e75; user-select: none">{{ ln.n }}</span>
+<span style="white-space: pre; padding-right: 24px"><sc-for list="{{ ln.toks }}" as="tk" hint-placeholder-count="3"><span style="color: {{ tk.c }}">{{ tk.t }}</span></sc-for></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ showMd }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; overflow: auto">
+<article style="max-width: 640px; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ mdBlocks }}" as="b" hint-placeholder-count="6">
+<sc-if value="{{ b.h1 }}" hint-placeholder-val="{{ false }}"><h1 style="margin: 0 0 4px; font-size: 28px; line-height: 1.2">{{ b.text }}</h1></sc-if>
+<sc-if value="{{ b.h2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin: 14px 0 0; font-size: 19px; line-height: 1.3">{{ b.text }}</h2></sc-if>
+<sc-if value="{{ b.p }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #2c2c30">{{ b.text }}</p></sc-if>
+<sc-if value="{{ b.li }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; padding-left: 4px"><span aria-hidden="true" style="color: #6e6e75">•</span><span><code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; background: #f0f0f3; border-radius: 4px; padding: 1px 5px">{{ b.code }}</code> {{ b.text }}</span></div></sc-if>
+<sc-if value="{{ b.pre }}" hint-placeholder-val="{{ false }}"><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 21px; background: #f4f4f6; border-radius: 10px; padding: 12px 14px; white-space: pre">{{ b.text }}</div></sc-if>
+</sc-for>
+</article>
+</div>
+</sc-if>
+
+<sc-if value="{{ showOffice }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: #e9e9ee; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 24px">
+<div style="width: 520px; max-width: 100%; box-sizing: border-box; background: #ffffff; box-shadow: 0 4px 18px rgba(0,0,0,0.12); padding: 44px 48px; display: flex; flex-direction: column; gap: 12px; font-family: Georgia, 'Songti SC', serif">
+<div style="font-size: 24px; font-weight: 700">Q3 运维复盘</div>
+<div style="font-size: 13px; color: #5f5f66">shop 平台 · 2026 年 7–9 月 · 运维组</div>
+<div style="font-size: 15px; line-height: 1.7; color: #2c2c30">本季度共发生 3 次 P2 事故，平均恢复时间 18 分钟。主要原因是 worker 在内存不足时反复重启，以及一次证书过期。</div>
+<div style="font-size: 16px; font-weight: 700; margin-top: 6px">关键指标</div>
+<div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr; border: 1px solid #d8d8de; font-size: 13.5px">
+<span style="padding: 6px 10px; background: #f4f4f6; font-weight: 600">指标</span><span style="padding: 6px 10px; background: #f4f4f6; font-weight: 600">Q2</span><span style="padding: 6px 10px; background: #f4f4f6; font-weight: 600">Q3</span>
+<span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">可用性</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">99.92%</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">99.95%</span>
+<span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">P95 延迟</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">420 ms</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">310 ms</span>
+<span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">事故数</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">5</span><span style="padding: 6px 10px; border-top: 1px solid #e3e3e8">3</span>
+</div>
+<div style="font-size: 15px; line-height: 1.7; color: #2c2c30">下季度计划：给 worker 加内存上限和告警，证书改为自动续期。</div>
+</div>
+<div style="font-size: 13px; color: #45454c">系统预览（QuickLook）· 在 iPad 上离线渲染，不经过网络 · 第 1 / 4 页</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showImage }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: #f4f4f6; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 24px">
+<div class="hatch" style="width: 560px; max-width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid #e3e3e8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #45454c">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg>
+<div style="font-weight: 600">rack-photo.jpg</div>
+<div style="font-size: 13px">图片预览占位 · 4032 × 3024</div>
+</div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: #45454c">
+<span>先加载屏幕尺寸的缩略图（412 KB），原图 3.1 MB</span>
+<span>双指缩放 · 可拖到其他 App</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showPdf }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; background: #e9e9ee; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 24px">
+<div style="width: 440px; min-height: 580px; box-sizing: border-box; background: #ffffff; box-shadow: 0 4px 18px rgba(0,0,0,0.12); padding: 48px 44px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 22px; font-weight: 700">Q3 运维复盘</div>
+<div style="font-size: 13px; color: #5f5f66">shop 平台 · 2026 年 7–9 月</div>
+<div style="height: 1px; background: #e3e3e8; margin: 8px 0 12px"></div>
+<div style="display: flex; flex-direction: column; gap: 9px">
+<sc-for list="{{ pdfBars }}" as="bar" hint-placeholder-count="10"><div style="height: 9px; width: {{ bar.w }}; margin-top: {{ bar.mt }}; background: #e4e4ea; border-radius: 3px"></div></sc-for>
+</div>
+</div>
+<div style="font-size: 13px; color: #45454c">第 1 页，共 12 页 · 原生 PDF 渲染，支持搜索和 Apple Pencil 标注</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLog }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #f9f9fb; border-bottom: 1px solid #ececf0; font-size: 13px; color: #45454c">
+<span style="flex: 1">只读取了末尾 64 KB（文件共 48.2 MB）。向上滚动会按需加载更早的内容。</span>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ logFollow }}" onChange="{{ toggleFollow }}" style="width: 18px; height: 18px">跟随新内容</label>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 10px 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 20px">
+<sc-for list="{{ logLines }}" as="lg" hint-placeholder-count="10">
+<div style="white-space: pre; padding: 0 16px"><span style="color: #2c2c30">{{ lg.pre }}</span><span style="color: {{ lg.c }}; font-weight: 600">{{ lg.code }}</span><span style="color: #5f5f66">{{ lg.post }}</span></div>
+</sc-for>
+<sc-if value="{{ logFollow }}" hint-placeholder-val="{{ true }}"><div style="padding: 6px 16px; color: #5f5f66">… 等待新内容（tail -f）</div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 32px">
+<div style="width: 440px; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<span style="width: 72px; height: 72px; border-radius: 18px; background: #fbf3e4; color: #8a5a00; display: flex; align-items: center; justify-content: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"></rect><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path><path d="M10 13h4"></path></svg></span>
+<div style="font-size: 18px; font-weight: 700">{{ activeName }}</div>
+<div style="font-size: 14px; color: #5f5f66">1.2 GB · 压缩包不能直接预览</div>
+<sc-if value="{{ archiveIdle }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ startDownload }}" style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 20px; border: 0; border-radius: 12px; background: {{ accent }}; color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>下载到 iPad</button>
+<div style="font-size: 13px; color: #5f5f66">通过 SFTP 分块下载，断线后从断点续传。</div>
+</sc-if>
+<sc-if value="{{ archiveBusy }}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 8px; background: #ececf0; border-radius: 4px; overflow: hidden"><div style="height: 8px; width: {{ dlWidth }}; background: {{ accent }}; border-radius: 4px"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #45454c"><span>{{ dlText }}</span><span>{{ dlSpeed }}</span></div>
+</div>
+<div style="font-size: 13px; color: #5f5f66">切到后台也会继续传（iPadOS 26 起显示在系统的进度里）。被系统中断时会记下进度，回到前台从断点接着传。</div>
+</sc-if>
+<sc-if value="{{ archiveDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; color: #1f7a3d; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已保存到 iPad 本机 › Downloads</div>
+<sc-if value="{{ archiveShowLocal }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openLocalBackup }}" style="height: 44px; padding: 0 16px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 15px; cursor: pointer">在「iPad 本机」中打开</button></sc-if>
+<div style="font-size: 13px; color: #5f5f66">也可以用「分享」发到「文件」App 或其他 App。</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCanvasShop }}" hint-placeholder-val="{{ false }}">
+<div class="dotgrid" style="flex: 1; min-height: 0; overflow: auto">
+<div style="position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 12px">
+<div style="display: flex; gap: 2px; padding: 4px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 12px; box-shadow: 0 2px 10px rgba(20,20,30,0.08)">
+<sc-for list="{{ toolItems }}" as="tl" hint-placeholder-count="6">
+<button onClick="{{ tl.pick }}" aria-label="{{ tl.label }}" aria-pressed="{{ tl.on }}" style="width: 44px; height: 44px; border: 0; border-radius: 9px; background: {{ tl.bg }}; color: {{ tl.fg }}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{ tl.isSelect }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l6 16 2-7 7-2z"></path></svg></sc-if>
+<sc-if value="{{ tl.isRect }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"></rect></svg></sc-if>
+<sc-if value="{{ tl.isArrow }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M10 5h9v9"></path></svg></sc-if>
+<sc-if value="{{ tl.isText }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13"></path></svg></sc-if>
+<sc-if value="{{ tl.isPen }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 6l3 3"></path></svg></sc-if>
+<sc-if value="{{ tl.isEraser }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12M5 15l9-9 5 5-6 6H9z"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 16px 10px 40px; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 0 24px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: Kalam, 'PingFang SC', sans-serif; font-size: 26px; font-weight: 700">shop-api 架构</div>
+<div style="font-size: 13px; color: #45454c">{{ shopSubtitle }}</div>
+</div>
+<div style="position: relative; width: 704px; height: 312px; flex: none; font-family: Kalam, 'PingFang SC', sans-serif">
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 152px; top: 72px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 328px; top: 72px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 504px; top: 72px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg width="8" height="103" viewBox="0 0 8 103" preserveAspectRatio="none" style="position: absolute; left: 436px; top: 112px; width: 8px; height: 103px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 4 0 L 4 99" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 505px; top: 248px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: {{ wrStroke }}; stroke-width: 2; stroke-dasharray: {{ wrDash }}; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="{{ wrStroke }}" stroke="none" style="stroke: none; fill: {{ wrStroke }}"></path></marker></defs><path d="M 47 4 L 4 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg width="8" height="103" viewBox="0 0 8 103" preserveAspectRatio="none" style="position: absolute; left: 612px; top: 113px; width: 8px; height: 103px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 4 103 L 4 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<div style="position: absolute; left: 24px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>用户</b><br><span style="font-size: 13px; color: #45454c">HTTPS :443</span></span></div>
+<div style="position: absolute; left: 200px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>nginx</b><br><span style="font-size: 13px; color: {{ okColor }}">{{ okText }}</span></span></div>
+<div style="position: absolute; left: 376px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>api ×2</b><br><span style="font-size: 13px; color: {{ okColor }}">{{ okText }}</span></span></div>
+<div style="position: absolute; left: 552px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>postgres 16</b><br><span style="font-size: 13px; color: {{ okColor }}">{{ okText }}</span></span></div>
+<div style="position: absolute; left: 376px; top: 216px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>redis 7</b><br><span style="font-size: 13px; color: {{ redisColor }}">{{ redisNote }}</span></span></div>
+<div style="position: absolute; left: 552px; top: 216px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid {{ workerBorder }}; border-radius: 10px; font-size: 16px; line-height: 20px"><span><b>worker</b><br><span style="font-size: 13px; color: {{ workerColor }}">{{ workerStatus }}</span></span></div>
+</div>
+<div style="padding: 0 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9.5 13h.01M14.5 13h.01"></path></svg><span style="font-weight: 700; font-size: 16px">Agent 需要你决定</span><span style="font-size: 13px; color: #5f5f66">点按钮后，结果会回到右侧对话</span></div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<div style="width: 316px; box-sizing: border-box; padding: 16px; background: #fff8e6; border: 1px solid #ecd9a6; border-radius: 12px; box-shadow: 0 2px 8px rgba(120,90,0,0.08); display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Kalam, 'PingFang SC', sans-serif; font-size: 18px; font-weight: 700">worker 连不上 redis</div>
+<div style="font-size: 14px; color: #3a3a3f">{{ wBody }}</div>
+<sc-if value="{{ wLogsSeen }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #45454c; background: #ffffff; border: 1px solid #ecd9a6; border-radius: 8px; padding: 8px 10px">日志确认：redis-cache 解析失败（Name or service not known），worker 重试 3 次后退出。</div></sc-if>
+<sc-if value="{{ wActionable }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{ wCanLogs }}" hint-placeholder-val="{{ true }}"><button onClick="{{ wLogs }}" style="height: 44px; padding: 0 14px; border: 1px solid #d9c48a; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer">查看最近日志</button></sc-if>
+<button onClick="{{ wDraft }}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">起草修复</button>
+<button onClick="{{ wIgnore }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #45454c; font-size: 14px; cursor: pointer">忽略</button>
+</div>
+</sc-if>
+<sc-if value="{{ wDrafted }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 6px; color: #1f7a3d; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已起草修复</span><button onClick="{{ openPatch }}" style="height: 44px; padding: 0 14px; border: 1px solid #d9c48a; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer">打开 shop-api.diff</button></div>
+</sc-if>
+<sc-if value="{{ wIgnored }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; color: #45454c">已忽略</span><button onClick="{{ wUndo }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #45454c; font-size: 14px; text-decoration: underline; cursor: pointer">撤销</button></div>
+</sc-if>
+</div>
+<div style="width: 316px; box-sizing: border-box; padding: 16px; background: #fff8e6; border: 1px solid #ecd9a6; border-radius: 12px; box-shadow: 0 2px 8px rgba(120,90,0,0.08); display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Kalam, 'PingFang SC', sans-serif; font-size: 18px; font-weight: 700">redis 没有挂载数据卷</div>
+<div style="font-size: 14px; color: #3a3a3f">容器重建后数据会丢。如果 redis 只当缓存用，可以忽略。</div>
+<sc-if value="{{ rActionable }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{ rDraft }}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">起草修复</button>
+<button onClick="{{ rIgnore }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #45454c; font-size: 14px; cursor: pointer">忽略</button>
+</div>
+</sc-if>
+<sc-if value="{{ rDrafted }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 6px; color: #1f7a3d; font-weight: 600; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已起草修复</span><button onClick="{{ openPatch }}" style="height: 44px; padding: 0 14px; border: 1px solid #d9c48a; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer">打开 shop-api.diff</button></div>
+</sc-if>
+<sc-if value="{{ rIgnored }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; color: #45454c">已忽略</span><button onClick="{{ rUndo }}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #45454c; font-size: 14px; text-decoration: underline; cursor: pointer">撤销</button></div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCanvasOld }}" hint-placeholder-val="{{ false }}">
+<div class="dotgrid" style="flex: 1; min-height: 0; overflow: auto">
+<div style="position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 12px">
+<div style="display: flex; gap: 2px; padding: 4px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 12px; box-shadow: 0 2px 10px rgba(20,20,30,0.08)">
+<sc-for list="{{ toolItems }}" as="tl" hint-placeholder-count="6">
+<button onClick="{{ tl.pick }}" aria-label="{{ tl.label }}" aria-pressed="{{ tl.on }}" style="width: 44px; height: 44px; border: 0; border-radius: 9px; background: {{ tl.bg }}; color: {{ tl.fg }}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{ tl.isSelect }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l6 16 2-7 7-2z"></path></svg></sc-if>
+<sc-if value="{{ tl.isRect }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"></rect></svg></sc-if>
+<sc-if value="{{ tl.isArrow }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M10 5h9v9"></path></svg></sc-if>
+<sc-if value="{{ tl.isText }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13"></path></svg></sc-if>
+<sc-if value="{{ tl.isPen }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 6l3 3"></path></svg></sc-if>
+<sc-if value="{{ tl.isEraser }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12M5 15l9-9 5 5-6 6H9z"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="padding: 16px 10px 40px; display: flex; flex-direction: column; gap: 18px">
+<div style="padding: 0 24px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: Kalam, 'PingFang SC', sans-serif; font-size: 26px; font-weight: 700">架构草图（3 月版）</div>
+<div style="font-size: 13px; color: #45454c">服务器上的 .excalidraw 文件。修改后保存会通过 SFTP 写回 ubuntu-lab，写回前会请你确认。</div>
+</div>
+<div style="position: relative; width: 528px; height: 152px; flex: none; font-family: Kalam, 'PingFang SC', sans-serif">
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 152px; top: 72px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg width="47" height="8" viewBox="0 0 47 8" preserveAspectRatio="none" style="position: absolute; left: 328px; top: 72px; width: 47px; height: 8px; overflow: visible; fill: none; stroke: #45454c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#45454c" stroke="none" style="stroke: none; fill: #45454c; fill: context-stroke"></path></marker></defs><path d="M 0 4 L 43 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<div style="position: absolute; left: 24px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; font-weight: 700">nginx</div>
+<div style="position: absolute; left: 200px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; font-weight: 700">api</div>
+<div style="position: absolute; left: 376px; top: 40px; width: 128px; height: 72px; box-sizing: border-box; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #1c1c1e; border-radius: 10px; font-size: 16px; font-weight: 700">postgres</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCanvasBlank }}" hint-placeholder-val="{{ false }}">
+<div class="dotgrid" style="flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column">
+<div style="position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 12px">
+<div style="display: flex; gap: 2px; padding: 4px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 12px; box-shadow: 0 2px 10px rgba(20,20,30,0.08)">
+<sc-for list="{{ toolItems }}" as="tl" hint-placeholder-count="6">
+<button onClick="{{ tl.pick }}" aria-label="{{ tl.label }}" aria-pressed="{{ tl.on }}" style="width: 44px; height: 44px; border: 0; border-radius: 9px; background: {{ tl.bg }}; color: {{ tl.fg }}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{ tl.isSelect }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l6 16 2-7 7-2z"></path></svg></sc-if>
+<sc-if value="{{ tl.isRect }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"></rect></svg></sc-if>
+<sc-if value="{{ tl.isArrow }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M10 5h9v9"></path></svg></sc-if>
+<sc-if value="{{ tl.isText }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13"></path></svg></sc-if>
+<sc-if value="{{ tl.isPen }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"></path><path d="M14 6l3 3"></path></svg></sc-if>
+<sc-if value="{{ tl.isEraser }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h12M5 15l9-9 5 5-6 6H9z"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 32px; text-align: center; color: #45454c">
+<div style="font-family: Kalam, 'PingFang SC', sans-serif; font-size: 22px; font-weight: 700; color: #1c1c1e">空白画布</div>
+<div style="font-size: 14px; max-width: 380px">用 Apple Pencil 直接画，或者在右侧让 Agent 往这里画。画布默认存在 iPad 本机，也可以保存到服务器。</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
+<div style="height: 236px; flex: none; border-top: 1px solid #e3e3e8; background: #fbfbfc; display: flex; flex-direction: column">
+<div style="height: 44px; flex: none; display: flex; align-items: stretch; gap: 4px; padding: 0 8px; border-bottom: 1px solid #ececf0">
+<button onClick="{{ panelToTerm }}" aria-pressed="{{ panelTerm }}" style="padding: 0 12px; border: 0; background: transparent; box-shadow: {{ panelTermShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">终端</button>
+<button onClick="{{ panelToCmd }}" aria-pressed="{{ panelCmd }}" style="padding: 0 12px; border: 0; background: transparent; box-shadow: {{ panelCmdShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">命令记录 {{ cmdCount }}</button>
+<button onClick="{{ panelToXfer }}" aria-pressed="{{ panelXfer }}" style="padding: 0 12px; border: 0; background: transparent; box-shadow: {{ panelXferShadow }}; color: #1c1c1e; font-size: 14px; font-weight: 600; cursor: pointer">传输 {{ xferCount }}</button>
+<div style="flex: 1"></div>
+<button onClick="{{ togglePanel }}" aria-label="关闭面板" style="width: 44px; border: 0; background: transparent; color: #6e6e75; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ panelTerm }}">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #5f5f66">
+<span style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 8px; color: #1c1c1e; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2f9e44"></span>{{ termHost }} · 1</span>
+<span style="padding: 4px 10px; border: 1px dashed #c7c7cf; border-radius: 8px">＋ 新会话</span>
+<span style="flex: 1"></span><span>原生终端 · SSH 会话，和 Agent 用同一条连接</span>
+</div>
+<div style="flex: 1; min-height: 120px; border-radius: 10px; background: #17171c; padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 19px; color: #e6e6ea; overflow: auto">
+<sc-for list="{{ termLines }}" as="tl"><div style="white-space: pre; color: {{ tl.c }}">{{ tl.t }}</div></sc-for>
+<div style="white-space: pre"><span style="color: #7ee08a">{{ termPrompt }}</span><span style="display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background: #e6e6ea"></span></div>
+</div>
+</sc-if>
+<sc-if value="{{ panelCmd }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 12.5px; color: #5f5f66">在远程机器上执行过的每条命令都记在这里（本机审计日志）。</div>
+<sc-if value="{{ noCmds }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #45454c">还没有执行过命令。</div></sc-if>
+<sc-for list="{{ cmdItems }}" as="c" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; background: #ffffff; border: 1px solid #ececf0; border-radius: 10px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px">{{ c.cmd }}</span>
+<span style="font-size: 12.5px; color: #5f5f66">{{ c.meta }}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ panelXfer }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ noXfers }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: #45454c">没有传输任务。打开 backups 里的压缩包可以试试下载。</div></sc-if>
+<sc-for list="{{ xferItems }}" as="x" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #ffffff; border: 1px solid #ececf0; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px"><span style="font-weight: 600">{{ x.name }}</span><span style="color: #45454c">{{ x.text }}</span></div>
+<div style="height: 6px; background: #ececf0; border-radius: 3px; overflow: hidden"><div style="height: 6px; width: {{ x.width }}; background: {{ x.bar }}"></div></div>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</main>
+
+<aside aria-label="Agent" data-anim style="width: {{ agentWidth }}; flex: none; border-left: 1px solid {{ agentBorder }}; background: {{ agentBg }}; display: flex; flex-direction: column; min-height: 0; transition: width 0.32s cubic-bezier(0.2, 0, 0, 1), background-color 0.32s">
+<div style="height: 56px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; border-bottom: 1px solid #ececf0">
+<span style="display: flex; color: {{ accentText }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9.5 13h.01M14.5 13h.01"></path></svg></span>
+<div style="font-weight: 700; font-size: 16px">Agent</div>
+<span style="font-size: 12px; color: #45454c; background: #ececf0; border-radius: 6px; padding: 2px 8px">Kimi K2</span>
+<div style="flex: 1"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #e4e4e9; border-radius: 10px">
+<button onClick="{{ modeToAgent }}" aria-pressed="{{ modeAgent }}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: {{ modeAgentBg }}; box-shadow: {{ modeAgentShadow }}; color: #1c1c1e; font-size: 13px; font-weight: 600; cursor: pointer">Agent</button>
+<button onClick="{{ modeToAsk }}" aria-pressed="{{ modeAsk }}" style="height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: {{ modeAskBg }}; box-shadow: {{ modeAskShadow }}; color: #1c1c1e; font-size: 13px; font-weight: 600; cursor: pointer">Ask</button>
+</div>
+</div>
+
+<div ref="{{ chatRef }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: {{ chatPad }}; display: flex; flex-direction: column">
+<div style="width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ chatEmptyHero }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 28px; padding-top: 48px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: {{ accentSoft }}; color: {{ accentText }}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 4v4M9.5 13h.01M14.5 13h.01"></path></svg></span>
+<div style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em">要在 ubuntu-lab 上做点什么？</div>
+<div style="max-width: 520px; color: #45454c">我可以读这台机器上的文件，在你确认后执行命令，再把结果画到画布上。<br>打开文件后，对话会收到右侧。</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; color: #5f5f66">试试</div>
+<button onClick="{{ suggestMain }}" style="min-height: 68px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid #e3e3e8; border-radius: 14px; background: #ffffff; color: #1c1c1e; font-size: 15px; text-align: left; cursor: pointer; box-shadow: 0 1px 3px rgba(20,20,30,0.06)">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 11px; background: {{ accentSoft }}; color: {{ accentText }}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">看看 shop-api 是怎么部署的，画一张架构图</span><span style="font-size: 13px; color: #5f5f66">读配置文件 → 你确认后查看运行状态 → 画到画布上</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6e6e75" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; color: #5f5f66">最近打开</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ recentItems }}" as="rc" hint-placeholder-count="4">
+<button onClick="{{ rc.open }}" style="min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #e3e3e8; border-radius: 12px; background: #ffffff; text-align: left; cursor: pointer">
+<span style="width: 20px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; color: {{ rc.iconColor }}"><sc-if value="{{ rc.iCode }}" hint-placeholder-val="{{ true }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M10 12l-2 2.5 2 2.5"></path><path d="M14 12l2 2.5-2 2.5"></path></svg></sc-if><sc-if value="{{ rc.iLog }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8 12h8M8 15h8M8 18h5"></path></svg></sc-if><sc-if value="{{ rc.iPdf }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8 15h8"></path></svg></sc-if><sc-if value="{{ rc.iCanvas }}" hint-placeholder-val="{{ false }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #1c1c1e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ rc.name }}</span><span style="font-size: 12.5px; color: #5f5f66; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ rc.where }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ chatEmptyCompact }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+<div style="color: #2c2c30">已连接 ubuntu-lab。我可以读这台机器上的文件，在你确认后执行命令，再把结果画到画布上。</div>
+<div style="font-size: 13px; color: #5f5f66">试试：</div>
+<button onClick="{{ suggestMain }}" style="min-height: 48px; padding: 10px 14px; border: 1px solid #e3e3e8; border-radius: 12px; background: #ffffff; color: #1c1c1e; font-size: 14px; text-align: left; cursor: pointer">看看 shop-api 是怎么部署的，画一张架构图</button>
+</div>
+</sc-if>
+<sc-for list="{{ msgItems }}" as="m" hint-placeholder-count="3">
+<sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 88%; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<sc-if value="{{ m.fromCanvas }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #45454c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="2"></rect><circle cx="16.5" cy="16.5" r="4.5"></circle></svg>来自画布</span></sc-if>
+<div style="background: {{ m.userBg }}; border-radius: 14px 14px 4px 14px; padding: 9px 12px; white-space: pre-wrap">{{ m.text }}</div>
+<sc-if value="{{ m.hasMentions }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end"><sc-for list="{{ m.mentionItems }}" as="mi" hint-placeholder-count="1"><span style="font-size: 12px; color: #45454c; background: #ececf0; border-radius: 6px; padding: 2px 8px">@{{ mi.name }}</span></sc-for></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ true }}"><div style="white-space: pre-wrap; color: #1c1c1e">{{ m.text }}</div></sc-if>
+<sc-if value="{{ m.isTool }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 4px 4px 10px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 10px">
+<span style="display: flex; color: #1f7a3d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; font-weight: 600">{{ m.name }}</span>
+<span style="font-size: 12.5px; color: #45454c; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.arg }}</span>
+</div>
+<span style="font-size: 12px; color: #5f5f66; white-space: nowrap; padding-right: 6px">{{ m.result }}</span>
+<sc-if value="{{ m.hasOpen }}" hint-placeholder-val="{{ false }}"><button onClick="{{ m.openIt }}" aria-label="{{ m.openLabel }}" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 8px; background: #f4f4f6; color: #1c1c1e; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.isApproval }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #ffffff; border: 1.5px solid {{ m.border }}; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>需要你确认 · ssh_exec</div>
+<div style="font-size: 13px; color: #45454c">在 <b>{{ m.host }}</b> 上执行：{{ m.reason }}</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; background: #f4f4f6; border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; word-break: break-all">$ {{ m.cmd }}</div>
+<sc-if value="{{ m.isPending }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 12.5px; color: #5f5f66">{{ m.approvalNote }}</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{ m.allow }}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{ m.accent }}; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">允许一次</button>
+<button onClick="{{ m.deny }}" style="flex: 1; height: 44px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 15px; cursor: pointer">拒绝</button>
+</div>
+</sc-if>
+<sc-if value="{{ m.isAllowed }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1f7a3d; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>已允许 · {{ m.at }}</div></sc-if>
+<sc-if value="{{ m.isDenied }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #45454c; font-weight: 600">已拒绝 · {{ m.at }}</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.isOutput }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; border: 1px solid #e3e3e8; border-radius: 10px; overflow: hidden; background: #ffffff">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; background: #f4f4f6; font-size: 12px; color: #45454c"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.title }}</span><span>{{ m.exitText }}</span></div>
+<div style="max-height: 180px; overflow: auto; padding: 8px 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 17px">
+<sc-for list="{{ m.lineItems }}" as="ol" hint-placeholder-count="4"><div style="white-space: pre">{{ ol.t }}</div></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ m.isDiff }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; border: 1px solid #e3e3e8; border-radius: 10px; overflow: hidden; background: #ffffff">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 4px 0 10px; min-height: 44px; background: #f4f4f6; font-size: 12px; color: #45454c"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">shop-api.diff · 草稿，没有写入服务器</span><button onClick="{{ m.openIt }}" style="flex: none; white-space: nowrap; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #ffffff; color: #1c1c1e; font-size: 12.5px; cursor: pointer">在编辑器中打开</button></div>
+<div style="max-height: 200px; overflow: auto; padding: 6px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 17px">
+<sc-for list="{{ m.lineItems }}" as="dl" hint-placeholder-count="6"><div style="white-space: pre; padding: 0 10px; background: {{ dl.bg }}; color: {{ dl.c }}">{{ dl.t }}</div></sc-for>
+</div>
+</div>
+</sc-if>
+</sc-for>
+<sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5f5f66"><span class="dot1">●</span><span class="dot2">●</span><span class="dot3">●</span><span>Agent 正在处理</span></div></sc-if>
+</div>
+</div>
+
+<div style="flex: none; border-top: 1px solid {{ composerBorder }}; padding: {{ composerPad }}; background: {{ agentBg }}; position: relative">
+<div style="width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{ hasMentionChips }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ mentionChips }}" as="mc" hint-placeholder-count="1">
+<span style="display: flex; align-items: center; gap: 2px; font-size: 13px; color: #1c1c1e; background: #ececf0; border-radius: 8px; padding-left: 8px">@{{ mc.name }}<button onClick="{{ mc.remove }}" aria-label="{{ mc.removeLabel }}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #45454c; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</sc-for>
+</div>
+</sc-if>
+<div class="composer" style="--accent: {{ accent }}; --ring: {{ accentSoft }}; display: flex; flex-direction: column; border: 1px solid #d8d8de; border-radius: 16px; background: #ffffff; transition: border-color 0.15s, box-shadow 0.15s">
+<label for="agent-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">给 Agent 的消息</label>
+<textarea id="agent-input" rows="2" value="{{ input }}" onChange="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="让 Agent 看看服务器…" style="min-height: 48px; max-height: 120px; resize: none; box-sizing: border-box; padding: 12px 14px 2px; border: 0; background: transparent; color: #1c1c1e; font-family: inherit; font-size: 15px; line-height: 1.4"></textarea>
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 4px 4px 14px">
+<span style="flex: 1; min-width: 0; font-size: 12px; color: #6e6e75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Return 发送 · Shift + Return 换行</span>
+<button onClick="{{ sendClick }}" aria-label="发送" disabled="{{ sendDisabled }}" style="width: 44px; height: 44px; flex: none; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: {{ sendCursor }}"><span style="width: 32px; height: 32px; border-radius: 50%; background: {{ sendBg }}; color: #ffffff; display: flex; align-items: center; justify-content: center; transition: background-color 0.15s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span></button>
+</div>
+</div>
+<div style="font-size: 12px; color: #5f5f66">{{ accessHint }}</div>
+</div>
+</div>
+</aside>
+</div>
+
+<div style="height: 32px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-top: 1px solid #e3e3e8; background: #f4f4f6; font-size: 13px; color: #45454c">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{ connDot }}"></span>{{ connText }}</span>
+<span>{{ routeLabel }}</span>
+<span style="flex: 1"></span>
+<sc-if value="{{ xferActive }}" hint-placeholder-val="{{ false }}"><span>{{ xferStatus }}</span></sc-if>
+<span>Kimi K2 · 上下文 {{ ctxPct }}</span>
+</div>
+
+<sc-if value="{{ hostMenu }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ closeHostMenu }}" aria-label="关闭主机菜单" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 14; border: 0; background: transparent; cursor: default"></button>
+<div role="menu" aria-label="切换主机" style="position: absolute; left: 12px; top: 176px; width: 304px; z-index: 15; box-sizing: border-box; padding: 8px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 14px; box-shadow: 0 12px 32px rgba(20,20,30,0.18); display: flex; flex-direction: column; gap: 2px">
+<div style="padding: 6px 10px; font-size: 12px; font-weight: 600; color: #5f5f66">切换主机</div>
+<sc-for list="{{ hostItems }}" as="hm" hint-placeholder-count="3">
+<button role="menuitemradio" aria-checked="{{ hm.isCur }}" onClick="{{ hm.pick }}" style="min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 0; border-radius: 10px; background: {{ hm.bg }}; color: #1c1c1e; text-align: left; cursor: pointer">
+<span style="width: 30px; height: 30px; flex: none; border-radius: 8px; background: #f0f0f3; color: #45454c; display: flex; align-items: center; justify-content: center"><sc-if value="{{ hm.isLocal }}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></sc-if><sc-if value="{{ hm.isRemote }}" hint-placeholder-val="{{ true }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{ hm.name }}</span><span style="font-size: 12.5px; color: {{ hm.noteColor }}; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; flex: none; border-radius: 50%; background: {{ hm.dot }}"></span>{{ hm.status }}</span></span>
+<sc-if value="{{ hm.hasFresh }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: {{ hm.freshFg }}; background: {{ hm.freshBg }}; border-radius: 6px; padding: 2px 6px; white-space: nowrap">{{ hm.freshText }}</span></sc-if>
+<sc-if value="{{ hm.isCur }}" hint-placeholder-val="{{ false }}"><span style="display: flex; color: {{ hm.check }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+</button>
+</sc-for>
+<button onClick="{{ manageHosts }}" style="margin-top: 4px; min-height: 44px; padding: 0 10px; border: 0; border-top: 1px solid #ececf0; background: transparent; color: #1c1c1e; font-size: 14px; text-align: left; cursor: pointer">管理主机…</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ routeMenu }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ closeRouteMenu }}" aria-label="关闭路线菜单" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 14; border: 0; background: transparent; cursor: default"></button>
+<div style="position: absolute; left: 12px; top: 240px; width: 304px; z-index: 15; box-sizing: border-box; padding: 8px; background: #ffffff; border: 1px solid #e3e3e8; border-radius: 14px; box-shadow: 0 12px 32px rgba(20,20,30,0.18); display: flex; flex-direction: column; gap: 2px">
+<div style="padding: 6px 10px; font-size: 12px; font-weight: 600; color: #5f5f66">连接路线</div>
+<sc-for list="{{ routeItems }}" as="ro" hint-placeholder-count="3">
+<button onClick="{{ ro.pick }}" style="min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 0; border-radius: 10px; background: {{ ro.bg }}; text-align: left; cursor: pointer">
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #1c1c1e">{{ ro.label }}</span><span style="font-size: 12.5px; color: #5f5f66">{{ ro.detail }}</span></span>
+<sc-if value="{{ ro.on }}" hint-placeholder-val="{{ false }}"><span style="display: flex; color: {{ ro.check }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+</button>
+</sc-for>
+<div style="margin-top: 4px; padding: 8px 10px 4px; border-top: 1px solid #ececf0; font-size: 12.5px; color: #5f5f66">不管走哪条路线，都校验同一个主机指纹。在外面时用 Cloudflare Access；iPad 装了 Tailscale 时也可以直接用它的地址。</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 20; background: rgba(20,20,24,0.32); display: flex; align-items: center; justify-content: center">
+<div role="dialog" aria-modal="true" aria-label="添加主机" style="width: 540px; box-sizing: border-box; padding: 24px; background: #ffffff; border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ modalExt }}">
+<div style="display: flex; align-items: center; gap: 8px"><div style="font-size: 20px; font-weight: 700; flex: 1">扩展</div><span style="font-size: 12px; color: #45454c; background: #f0f0f3; border-radius: 6px; padding: 2px 8px">来自 Open VSX · 装在这台 iPad 上</span></div>
+<div style="font-size: 13.5px; color: #45454c">编辑器、Markdown 预览和对比视图用内置的 VS Code 引擎，支持网页版的 VS Code 扩展可以直接装。图片、PDF、Office 文件和终端由 iPad 原生渲染，不需要扩展。</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ extItems }}" as="ex">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #e3e3e8; border-radius: 12px">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 9px; background: {{ ex.bg }}; color: {{ ex.fg }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">{{ ex.badge }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600">{{ ex.name }}</span><span style="font-size: 12.5px; color: #5f5f66">{{ ex.detail }}</span></span>
+<span style="font-size: 12.5px; color: {{ ex.stateColor }}; white-space: nowrap">{{ ex.state }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px; align-items: center"><div style="flex: 1; height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border: 1px solid #d8d8de; border-radius: 10px; color: #8e8e93; font-size: 15px">搜索 Open VSX…</div><button onClick="{{ closeModal }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">完成</button></div>
+</sc-if>
+<sc-if value="{{ modalForm }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 20px; font-weight: 700">添加主机</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #45454c">名称<input value="{{ newHostName }}" onChange="{{ onHostName }}" placeholder="build-server" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d8d8de; border-radius: 10px; font-size: 15px; color: #1c1c1e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #45454c">地址<input placeholder="192.0.2.40" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d8d8de; border-radius: 10px; font-size: 15px; color: #1c1c1e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #45454c">端口<input placeholder="22" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d8d8de; border-radius: 10px; font-size: 15px; color: #1c1c1e"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #45454c">用户名<input placeholder="你在这台机器上的用户名" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #d8d8de; border-radius: 10px; font-size: 15px; color: #1c1c1e"></label>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="margin-bottom: 6px; padding: 0; font-size: 13px; color: #45454c">认证方式</legend>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid {{ keyBorder }}; border-radius: 10px; cursor: pointer"><input type="radio" name="auth" checked="{{ authKey }}" onChange="{{ pickKey }}" style="margin: 3px 0 0; width: 18px; height: 18px"><span><b>在 iPad 上生成 Ed25519 密钥（推荐）</b><br><span style="font-size: 13px; color: #5f5f66">私钥存在钥匙串里，仅本机可用，不能导出</span></span></label>
+<label style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid {{ pwBorder }}; border-radius: 10px; cursor: pointer"><input type="radio" name="auth" checked="{{ authPw }}" onChange="{{ pickPw }}" style="margin: 3px 0 0; width: 18px; height: 18px"><span><b>密码</b><br><span style="font-size: 13px; color: #5f5f66">只建议用来第一次装公钥，之后在服务器上关掉密码登录</span></span></label>
+</fieldset>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #45454c">Agent 权限<select value="{{ newHostAccess }}" onChange="{{ onNewHostAccess }}" style="flex: 1; height: 44px; padding: 0 10px; border: 1px solid #d8d8de; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 15px"><option value="full">完全访问</option><option value="confirm">执行前确认</option><option value="readonly">只读</option></select></label>
+<div style="margin-top: -8px; font-size: 12.5px; color: #5f5f66">{{ newHostAccessDetail }}</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button onClick="{{ closeModal }}" style="height: 44px; padding: 0 16px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 15px; cursor: pointer">取消</button>
+<button onClick="{{ modalNext }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">下一步</button>
+</div>
+</sc-if>
+<sc-if value="{{ modalFp }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 20px; font-weight: 700">核对主机指纹</div>
+<div style="font-size: 14px; color: #2c2c30">第一次连接 {{ newHostShown }}。请确认下面的指纹，和在服务器上运行这条命令的输出一致：</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; background: #f4f4f6; border-radius: 8px; padding: 10px 12px">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 600; background: #f4f4f6; border-radius: 8px; padding: 10px 12px; word-break: break-all">256 SHA256:Qm4kz7Rr2E1yVb0hT8cWnL5pXsA9dJ6uFgH3iKoMeN0 (ED25519)</div>
+<div style="font-size: 14px; color: #2c2c30">然后把 iPad 的公钥加到服务器的 ~/.ssh/authorized_keys：</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<div style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; background: #f4f4f6; border-radius: 8px; padding: 10px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFq3vK8n2pR7wZt0yLm4cXe9sQh1uJd6aBf5gTo3kWx9 excalidrawz@ipad</div>
+<button onClick="{{ copyKey }}" style="height: 44px; padding: 0 14px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 14px; cursor: pointer; white-space: nowrap">{{ copyLabel }}</button>
+</div>
+<div style="font-size: 14px; color: #2c2c30">在终端里连接同一台机器：</div>
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; background: #f4f4f6; border-radius: 8px; padding: 10px 12px">ssh ubuntu@192.0.2.40</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button onClick="{{ closeModal }}" style="height: 44px; padding: 0 16px; border: 1px solid #e3e3e8; border-radius: 10px; background: #ffffff; color: #1c1c1e; font-size: 15px; cursor: pointer">取消</button>
+<button onClick="{{ trustHost }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: {{ accent }}; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer">信任并连接</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+
+// ---- 小型模板运行时：解释 {{ 变量 }}、<sc-if>、<sc-for>，按节点身份做增量更新 ----
+var DC = (function () {
+  var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g;
+  var ONE = /^\{\{\s*([^}]*?)\s*\}\}$/;
+  var tidSeq = 0;
+  var refs = [];
+
+  function lookup(expr, scope) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    var parts = expr.split('.');
+    var v = scope[parts[0]];
+    for (var i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+    return v;
+  }
+  function str(v) { return v == null || v === false ? '' : String(v); }
+  function attrVal(raw, scope) {
+    var m = ONE.exec(raw);
+    if (m) return lookup(m[1], scope);
+    if (raw.indexOf('{{') < 0) return raw;
+    return raw.replace(HOLE, function (_, e) { return str(lookup(e, scope)); });
+  }
+  function evType(name, node) {
+    var t = name.slice(2);
+    if (t === 'change') {
+      var ty = (node.getAttribute('type') || '').toLowerCase();
+      return ty === 'checkbox' || ty === 'radio' ? 'change' : 'input';
+    }
+    return t;
+  }
+
+  function kids(node, scope, chain, out) {
+    for (var c = node.firstChild; c; c = c.nextSibling) build(c, scope, chain, out);
+  }
+  function build(node, scope, chain, out) {
+    if (node.nodeType === 3) {
+      var t = node.nodeValue;
+      if (t.indexOf('{{') < 0) {
+        if (/^\s*$/.test(t) && t.indexOf('\n') >= 0) return;
+        out.push({ text: t });
+      } else {
+        out.push({ text: t.replace(HOLE, function (_, e) { return str(lookup(e, scope)); }) });
+      }
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-if') {
+      if (attrVal(node.getAttribute('value'), scope)) kids(node, scope, chain, out);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var list = attrVal(node.getAttribute('list'), scope) || [];
+      var as = node.getAttribute('as');
+      list.forEach(function (item, i) {
+        var s = Object.create(scope);
+        s[as] = item;
+        kids(node, s, chain + '/' + (item && item.key != null ? item.key : i), out);
+      });
+      return;
+    }
+    if (!node.__tid) node.__tid = ++tidSeq;
+    var v = { tag: tag, ns: node.namespaceURI, tid: node.__tid + chain, attrs: {}, events: {}, props: {}, ref: null, children: [] };
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i];
+      var name = a.name;
+      if (name.indexOf('hint-') === 0) continue;
+      var val = attrVal(a.value, scope);
+      if (name === 'ref') { v.ref = val; continue; }
+      if (name.indexOf('on') === 0) { if (typeof val === 'function') v.events[evType(name, node)] = val; continue; }
+      if (name === 'value' || name === 'checked' || name === 'disabled') { v.props[name] = val; continue; }
+      if (val == null) continue;
+      v.attrs[name] = String(val);
+    }
+    if (tag !== 'textarea') kids(node, scope, chain, v.children);
+    out.push(v);
+  }
+
+  function create(v) {
+    if (v.text != null) return document.createTextNode(v.text);
+    var el = document.createElementNS(v.ns, v.tag);
+    el.__tid = v.tid;
+    update(el, v);
+    return el;
+  }
+  function update(el, v) {
+    if (v.text != null) { if (el.nodeValue !== v.text) el.nodeValue = v.text; return; }
+    var prev = el.__attrs || {};
+    var k;
+    for (k in v.attrs) if (prev[k] !== v.attrs[k]) el.setAttribute(k, v.attrs[k]);
+    for (k in prev) if (!(k in v.attrs)) el.removeAttribute(k);
+    el.__attrs = v.attrs;
+    el.__h = v.events;
+    el.__on = el.__on || {};
+    Object.keys(v.events).forEach(function (t) {
+      if (el.__on[t]) return;
+      el.__on[t] = true;
+      el.addEventListener(t, function (e) {
+        var h = el.__h[t];
+        if (h) { e.nativeEvent = e; h(e); }
+      });
+    });
+    if ('value' in v.props) { var s = str(v.props.value); if (el.value !== s) el.value = s; }
+    if ('checked' in v.props) el.checked = !!v.props.checked;
+    if ('disabled' in v.props) el.disabled = !!v.props.disabled;
+    if (typeof v.ref === 'function') refs.push([v.ref, el]);
+    if (v.tag !== 'textarea') patch(el, v.children);
+  }
+  function patch(parent, list) {
+    var cur = parent.firstChild;
+    list.forEach(function (v) {
+      var match = null;
+      if (v.text == null) {
+        for (var n = cur; n; n = n.nextSibling) if (n.nodeType === 1 && n.__tid === v.tid) { match = n; break; }
+      } else if (cur && cur.nodeType === 3) {
+        match = cur;
+      }
+      if (match) {
+        if (match !== cur) parent.insertBefore(match, cur);
+        update(match, v);
+        cur = match.nextSibling;
+      } else {
+        parent.insertBefore(create(v), cur);
+      }
+    });
+    while (cur) { var nx = cur.nextSibling; parent.removeChild(cur); cur = nx; }
+  }
+
+  var app = null;
+  function render() {
+    var vals = app.comp.renderVals();
+    var out = [];
+    refs = [];
+    kids(app.tpl, vals, '', out);
+    patch(app.mount, out);
+    refs.forEach(function (r) { r[0](r[1]); });
+  }
+  function schedule(comp) {
+    if (app.pending) return;
+    app.pending = true;
+    Promise.resolve().then(function () {
+      app.pending = false;
+      var prevState = comp.__prevState || comp.state;
+      var prevProps = comp.__prevProps || comp.props;
+      comp.__prevState = null;
+      comp.__prevProps = null;
+      render();
+      if (comp.componentDidUpdate) comp.componentDidUpdate(prevProps, prevState);
+    });
+  }
+  return {
+    mount: function (Comp, tplEl, mountEl, props) {
+      var comp = new Comp(props);
+      app = { comp: comp, tpl: tplEl.content, mount: mountEl, pending: false };
+      render();
+      return {
+        comp: comp,
+        setProps: function (p) {
+          if (!comp.__prevProps) comp.__prevProps = comp.props;
+          comp.props = Object.assign({}, comp.props, p);
+          schedule(comp);
+        }
+      };
+    },
+    schedule: schedule
+  };
+})();
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(u) {
+    if (!this.__prevState) this.__prevState = this.state;
+    var patch = typeof u === 'function' ? u(this.state, this.props) : u;
+    this.state = Object.assign({}, this.state, patch);
+    DC.schedule(this);
+  }
+}
+
+const C = { text: '#1c1c1e', kw: '#5b3cc4', str: '#a3480f', com: '#6e6e75', num: '#0a6b8a', fn: '#1d5fa8' };
+const PY_KW = new Set(['import', 'from', 'as', 'def', 'return', 'if', 'is', 'not', 'None', 'True', 'False', 'for', 'in', 'class', 'with', 'else', 'elif', 'try', 'except', 'raise', 'lambda', 'and', 'or']);
+const DEFAULT_ASK = '看看 shop-api 是怎么部署的，画一张架构图';
+
+const F = {
+  projects: { name: 'projects' },
+  'shop-api': { name: 'shop-api' },
+  nginx: { name: 'nginx' },
+  'nginx-conf': { name: 'default.conf', type: 'code', lang: 'nginx', size: '612 B' },
+  src: { name: 'src' },
+  'app-py': { name: 'app.py', type: 'code', lang: 'python', size: '1.1 KB' },
+  compose: { name: 'docker-compose.yml', type: 'code', lang: 'yaml', size: '1.0 KB' },
+  readme: { name: 'README.md', type: 'md', size: '486 B' },
+  reports: { name: 'reports' },
+  'q3-pdf': { name: 'q3-review.pdf', type: 'pdf', size: '2.4 MB' },
+  'q3-docx': { name: 'q3-review.docx', type: 'office', size: '86 KB' },
+  'rack-jpg': { name: 'rack-photo.jpg', type: 'image', size: '3.1 MB' },
+  logs: { name: 'logs' },
+  'access-log': { name: 'nginx-access.log', type: 'log', size: '48.2 MB' },
+  backups: { name: 'backups' },
+  'backup-tgz': { name: 'backup-2026-10-20.tar.gz', type: 'archive', size: '1.2 GB' },
+  diagrams: { name: 'diagrams' },
+  'old-arch': { name: 'old-architecture.excalidraw', type: 'canvas', canvas: 'old', size: '86 KB' },
+  downloads: { name: 'Downloads' },
+  'local-backup': { name: 'backup-2026-10-20.tar.gz', type: 'archive', size: '1.2 GB' },
+  workspace: { name: 'workspace' },
+  patches: { name: 'patches' },
+  patch: { name: 'shop-api.diff', type: 'code', lang: 'diff', size: '草稿' },
+  drawings: { name: 'drawings' },
+  'shop-canvas': { name: 'shop-api 架构.excalidraw', type: 'canvas', canvas: 'shop', size: '' },
+  'blank-canvas': { name: '未命名画布', type: 'canvas', canvas: 'blank', size: '' }
+};
+
+const REMOTE = [
+  { id: 'projects', children: [
+    { id: 'shop-api', children: [
+      { id: 'nginx', children: [{ id: 'nginx-conf' }] },
+      { id: 'src', children: [{ id: 'app-py' }] },
+      { id: 'compose' },
+      { id: 'readme' }
+    ] },
+    { id: 'reports', children: [{ id: 'q3-docx' }, { id: 'q3-pdf' }, { id: 'rack-jpg' }] }
+  ] },
+  { id: 'logs', children: [{ id: 'access-log' }] },
+  { id: 'backups', children: [{ id: 'backup-tgz' }] },
+  { id: 'diagrams', children: [{ id: 'old-arch' }] }
+];
+const LOCAL = [
+  { id: 'downloads', children: [{ id: 'local-backup' }] },
+  { id: 'workspace', children: [{ id: 'patches', children: [{ id: 'patch' }] }] },
+  { id: 'drawings', children: [{ id: 'shop-canvas' }] }
+];
+const PARENT = {};
+const SECTION = {};
+function walkTree(nodes, parent, sec) {
+  nodes.forEach(function (n) {
+    PARENT[n.id] = parent;
+    SECTION[n.id] = sec;
+    if (n.children) walkTree(n.children, n.id, sec);
+  });
+}
+walkTree(REMOTE, null, 'remote');
+walkTree(LOCAL, null, 'local');
+PARENT['blank-canvas'] = 'drawings';
+SECTION['blank-canvas'] = 'local';
+
+const RECENT = ['compose', 'access-log', 'q3-pdf', 'old-arch'];
+
+// 每台远程主机的 Agent 权限
+const ACCESS = [
+  { id: 'full', label: '完全访问' },
+  { id: 'confirm', label: '执行前确认' },
+  { id: 'readonly', label: '只读' }
+];
+const ACCESS_LABEL = { full: '完全访问', confirm: '执行前确认', readonly: '只读' };
+const ACCESS_DETAIL = {
+  full: '读写所有目录、执行命令都不询问；删除数据、关机这类危险命令仍会先问你。',
+  confirm: '读写所有目录不询问，但每条命令执行前都要你确认。',
+  readonly: '只能读取文件，不能写文件，也不能执行命令。'
+};
+const ACCESS_HINT = {
+  full: '完全访问：读写 ubuntu-lab 上所有目录、执行命令都不询问 · 危险命令仍会先确认',
+  confirm: '读写 ubuntu-lab 上所有目录不询问 · 执行命令：每条确认',
+  readonly: 'ubuntu-lab 只读：不能写文件，也不能执行命令'
+};
+
+const ICON_COLOR = { office: '#1d5fa8', code: '#5b3cc4', md: '#45454c', image: '#1f7a3d', pdf: '#c4320a', log: '#6e6e75', archive: '#8a5a00', canvas: '#6965db' };
+
+const TERM_LINES = [
+  { t: 'Last login: Sat Oct 25 09:12:44 2026 from 192.0.2.23', c: '#9a9aa3' },
+  { t: 'ubuntu@ubuntu-lab:~$ cd projects/shop-api', c: '#e6e6ea' },
+  { t: 'ubuntu@ubuntu-lab:~/projects/shop-api$ docker compose logs --tail 3 worker', c: '#e6e6ea' },
+  { t: 'worker-1  | Killed', c: '#ff8f84' },
+  { t: 'worker-1  | starting worker (pid 7)', c: '#e6e6ea' },
+  { t: 'worker-1  | connected to redis:6379', c: '#e6e6ea' },
+];
+const EXTENSIONS = [
+  { badge: 'MD', name: 'Markdown All in One', detail: '目录、表格、快捷键 · 网页版', state: '已启用', on: true, bg: '#ececf0', fg: '#45454c' },
+  { badge: 'YML', name: 'YAML', detail: 'docker-compose / k8s 补全和校验 · 网页版', state: '已启用', on: true, bg: '#f3e9fb', fg: '#7a2fb5' },
+  { badge: 'CSV', name: 'Rainbow CSV', detail: 'CSV 按列着色、查询 · 网页版', state: '已启用', on: true, bg: '#e6f4ea', fg: '#1f7a3d' },
+  { badge: 'PY', name: 'Python 语言服务', detail: '在 ubuntu-lab 上通过 SSH 运行 pyright', state: '远程运行', on: true, bg: '#e8f0fb', fg: '#1d5fa8' },
+  { badge: 'GL', name: 'GitLens', detail: '需要 Node 环境，网页版不可用', state: '需要 code-server', on: false, bg: '#f4f4f6', fg: '#8e8e93' },
+];
+const CODE = {
+  readme: { lang: 'md', lines: [
+    '# shop-api',
+    '',
+    '订单和库存服务，部署在 ubuntu-lab 上。',
+    '',
+    '## 运行',
+    '',
+    '- `docker compose up -d` 启动全部服务',
+    '- `docker compose logs -f worker` 看 worker 日志',
+    '',
+    '## 目录',
+    '',
+    '```',
+    'nginx/   反向代理配置',
+    'src/     服务代码',
+    '```',
+  ] },
+  compose: { lang: 'yaml', lines: [
+    'services:',
+    '  nginx:',
+    '    image: nginx:1.27-alpine',
+    '    ports:',
+    '      - "443:443"',
+    '    volumes:',
+    '      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro',
+    '      - ./certs:/etc/nginx/certs:ro',
+    '    depends_on:',
+    '      - api',
+    '',
+    '  api:',
+    '    build: ./src',
+    '    command: gunicorn app:app -w 4 -b 0.0.0.0:8000',
+    '    deploy:',
+    '      replicas: 2',
+    '    environment:',
+    '      DATABASE_URL: postgres://shop@postgres:5432/shop',
+    '      REDIS_URL: redis://redis:6379/0',
+    '    depends_on:',
+    '      - postgres',
+    '      - redis',
+    '',
+    '  worker:',
+    '    build: ./src',
+    '    command: celery -A tasks worker -l info',
+    '    environment:',
+    '      REDIS_URL: redis://redis-cache:6379/0',
+    '      DATABASE_URL: postgres://shop@postgres:5432/shop',
+    '    restart: always',
+    '',
+    '  postgres:',
+    '    image: postgres:16',
+    '    volumes:',
+    '      - pgdata:/var/lib/postgresql/data',
+    '',
+    '  redis:',
+    '    image: redis:7-alpine',
+    '',
+    'volumes:',
+    '  pgdata:'
+  ] },
+  'nginx-conf': { lang: 'nginx', lines: [
+    'upstream shop_api {',
+    '    server api:8000;',
+    '    keepalive 32;',
+    '}',
+    '',
+    'server {',
+    '    listen 443 ssl;',
+    '    server_name shop.example.com;',
+    '',
+    '    ssl_certificate     /etc/nginx/certs/fullchain.pem;',
+    '    ssl_certificate_key /etc/nginx/certs/privkey.pem;',
+    '',
+    '    location /api/ {',
+    '        proxy_pass http://shop_api;',
+    '        proxy_set_header Host $host;',
+    '        proxy_set_header X-Real-IP $remote_addr;',
+    '    }',
+    '',
+    '    location / {',
+    '        root /usr/share/nginx/html;',
+    '        try_files $uri /index.html;',
+    '    }',
+    '}'
+  ] },
+  'app-py': { lang: 'python', lines: [
+    'import os',
+    '',
+    'import psycopg',
+    'import redis',
+    'from flask import Flask, jsonify',
+    '',
+    'app = Flask(__name__)',
+    'db = psycopg.connect(os.environ["DATABASE_URL"])',
+    'cache = redis.from_url(os.environ["REDIS_URL"])',
+    '',
+    '',
+    '@app.get("/api/health")',
+    'def health():',
+    '    return jsonify(ok=True)',
+    '',
+    '',
+    '@app.get("/api/products/<int:pid>")',
+    'def product(pid):',
+    '    key = f"product:{pid}"',
+    '    if (hit := cache.get(key)) is not None:',
+    '        return hit',
+    '    row = db.execute("SELECT data FROM products WHERE id = %s", (pid,)).fetchone()',
+    '    cache.setex(key, 300, row[0])',
+    '    return row[0]'
+  ] }
+};
+
+const MD = [
+  { t: 'h1', text: 'shop-api' },
+  { t: 'p', text: '商品服务的后端，部署在 ubuntu-lab 上，用 docker compose 管理。' },
+  { t: 'h2', text: '目录' },
+  { t: 'li', code: 'nginx/', text: '反向代理和 TLS' },
+  { t: 'li', code: 'src/', text: 'Flask API 和 Celery 任务' },
+  { t: 'li', code: 'docker-compose.yml', text: '服务编排' },
+  { t: 'h2', text: '常用命令' },
+  { t: 'pre', text: 'docker compose up -d\ndocker compose ps\ndocker compose logs -f worker' },
+  { t: 'h2', text: '备份' },
+  { t: 'p', text: '数据库每天 03:00 备份到 ~/backups，保留 14 天。' }
+];
+
+const LOG_RAW = [
+  '203.0.113.24 - - [24/Oct/2026:09:11:41 +0800] "GET /api/products/1042 HTTP/1.1" 200 812 "-" "ShopApp/5.2 iOS"',
+  '198.51.100.7 - - [24/Oct/2026:09:11:42 +0800] "GET /api/products/1042 HTTP/1.1" 200 812 "-" "ShopApp/5.2 iOS"',
+  '203.0.113.88 - - [24/Oct/2026:09:11:44 +0800] "GET /api/health HTTP/1.1" 200 11 "-" "curl/8.5.0"',
+  '192.0.2.15 - - [24/Oct/2026:09:11:47 +0800] "GET /index.html HTTP/1.1" 304 0 "-" "Mozilla/5.0 (iPad; CPU OS 26_1 like Mac OS X)"',
+  '203.0.113.24 - - [24/Oct/2026:09:11:49 +0800] "GET /api/products/2210 HTTP/1.1" 200 1034 "-" "ShopApp/5.2 iOS"',
+  '198.51.100.40 - - [24/Oct/2026:09:11:52 +0800] "GET /wp-login.php HTTP/1.1" 404 153 "-" "Mozilla/5.0"',
+  '203.0.113.61 - - [24/Oct/2026:09:11:55 +0800] "GET /api/products/88 HTTP/1.1" 200 640 "-" "ShopApp/5.2 iOS"',
+  '192.0.2.15 - - [24/Oct/2026:09:11:58 +0800] "GET /api/products/88 HTTP/1.1" 200 640 "-" "Mozilla/5.0 (iPad; CPU OS 26_1 like Mac OS X)"',
+  '203.0.113.88 - - [24/Oct/2026:09:12:04 +0800] "GET /api/health HTTP/1.1" 200 11 "-" "curl/8.5.0"',
+  '198.51.100.7 - - [24/Oct/2026:09:12:07 +0800] "GET /api/products/5001 HTTP/1.1" 200 702 "-" "ShopApp/5.2 iOS"',
+  '198.51.100.40 - - [24/Oct/2026:09:12:09 +0800] "GET /.env HTTP/1.1" 404 153 "-" "Mozilla/5.0"',
+  '203.0.113.24 - - [24/Oct/2026:09:12:13 +0800] "GET /api/products/1042 HTTP/1.1" 200 812 "-" "ShopApp/5.2 iOS"',
+  '203.0.113.61 - - [24/Oct/2026:09:12:16 +0800] "GET /index.html HTTP/1.1" 200 2291 "-" "Mozilla/5.0 (Macintosh)"',
+  '203.0.113.88 - - [24/Oct/2026:09:12:19 +0800] "GET /api/health HTTP/1.1" 200 11 "-" "curl/8.5.0"'
+];
+
+const PS_OUT = [
+  'NAME              IMAGE               STATUS',
+  'shop-nginx-1      nginx:1.27-alpine   Up 6 days',
+  'shop-api-1        shop-api            Up 6 days',
+  'shop-api-2        shop-api            Up 6 days',
+  'shop-worker-1     shop-api            Restarting (1) 14 seconds ago',
+  'shop-postgres-1   postgres:16         Up 6 days',
+  'shop-redis-1      redis:7-alpine      Up 6 days'
+];
+
+const LOGS_OUT = [
+  'worker-1  | [2026-10-24 09:12:03,241: ERROR/MainProcess] consumer: Cannot connect to redis://redis-cache:6379/0: Error -2 connecting to redis-cache:6379. Name or service not known.',
+  'worker-1  | Trying again in 2.00 seconds... (1/3)',
+  'worker-1  | [2026-10-24 09:12:05,377: ERROR/MainProcess] consumer: Cannot connect to redis://redis-cache:6379/0: Error -2 connecting to redis-cache:6379. Name or service not known.',
+  'worker-1  | Trying again in 4.00 seconds... (2/3)',
+  'worker-1  | [2026-10-24 09:12:13,502: CRITICAL/MainProcess] Unrecoverable error: OperationalError(\'Error -2 connecting to redis-cache:6379. Name or service not known.\')',
+  'worker-1 exited with code 1'
+];
+
+const PDF_BARS = ['100%', '97%', '94%', '99%', '58%', '100%', '92%', '96%', '88%', '41%', '100%', '95%', '70%'];
+const PDF_GAPS = { 5: '14px', 10: '14px' };
+
+const ROUTES = [
+  { id: 'lan', label: '局域网直连', short: '局域网', detail: '192.0.2.20:22 · 需要「本地网络」权限', speed: '约 52 MB/s' },
+  { id: 'cf', label: 'Cloudflare Access', short: 'Cloudflare', detail: 'ssh.your-domain.com · Access 服务令牌', speed: '约 9 MB/s' },
+  { id: 'ts', label: 'Tailscale', short: 'Tailscale', detail: '198.51.100.103 · 需要另装 Tailscale App', speed: '约 31 MB/s' }
+];
+
+const TOOLS = [
+  { id: 'select', label: '选择' },
+  { id: 'rect', label: '矩形' },
+  { id: 'arrow', label: '箭头' },
+  { id: 'text', label: '文字' },
+  { id: 'pen', label: '画笔' },
+  { id: 'eraser', label: '橡皮擦' }
+];
+
+function mix(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = function (c) { return Math.round(c + (255 - c) * t); };
+  return 'rgb(' + f((n >> 16) & 255) + ', ' + f((n >> 8) & 255) + ', ' + f(n & 255) + ')';
+}
+function darken(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = function (c) { return Math.round(c * (1 - t)); };
+  return 'rgb(' + f((n >> 16) & 255) + ', ' + f((n >> 8) & 255) + ', ' + f(n & 255) + ')';
+}
+
+function tokenize(line, lang) {
+  if (lang === 'diff') {
+    let c = C.text;
+    if (line.indexOf('@@') === 0) c = C.kw;
+    else if (line.indexOf('+++') === 0 || line.indexOf('---') === 0) c = C.com;
+    else if (line[0] === '+') c = '#1b6b34';
+    else if (line[0] === '-') c = '#b42318';
+    return [{ t: line, c: c }];
+  }
+  const out = [];
+  const re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\$[A-Za-z_]+)|(\b\d[\d.]*\b)|([A-Za-z_][\w.\-]*)|(\s+)|([\s\S])/g;
+  let m;
+  let first = true;
+  while ((m = re.exec(line)) !== null) {
+    let c = C.text;
+    if (m[1]) c = C.com;
+    else if (m[2]) c = C.str;
+    else if (m[3] || m[4]) c = C.num;
+    else if (m[5]) {
+      const w = m[5];
+      const next = line[re.lastIndex];
+      if (lang === 'python') { if (PY_KW.has(w)) c = C.kw; else if (next === '(') c = C.fn; }
+      else if (lang === 'nginx') { if (first) c = C.kw; }
+      else if (lang === 'yaml') { if (first && next === ':') c = C.kw; }
+      first = false;
+    }
+    const last = out[out.length - 1];
+    if (last && last.c === c) last.t += m[0]; else out.push({ t: m[0], c: c });
+  }
+  return out;
+}
+
+function patchLines(p) {
+  const out = ['--- a/docker-compose.yml', '+++ b/docker-compose.yml'];
+  if (p.worker) {
+    out.push('@@ -26,5 +26,5 @@ services:', '     command: celery -A tasks worker -l info', '     environment:', '-      REDIS_URL: redis://redis-cache:6379/0', '+      REDIS_URL: redis://redis:6379/0', '       DATABASE_URL: postgres://shop@postgres:5432/shop', '     restart: always');
+  }
+  if (p.redis) {
+    out.push('@@ -37,5 +37,8 @@', '   redis:', '     image: redis:7-alpine', '+    volumes:', '+      - redisdata:/data', ' ', ' volumes:', '   pgdata:', '+  redisdata:');
+  }
+  return out;
+}
+function diffBg(t) {
+  if (t.indexOf('+++') === 0 || t.indexOf('---') === 0) return 'transparent';
+  if (t[0] === '+') return '#e6f4ea';
+  if (t[0] === '-') return '#fdecea';
+  return 'transparent';
+}
+function logColor(code) {
+  if (code[0] === '2') return '#1f7a3d';
+  if (code[0] === '3') return '#0a6b8a';
+  if (code[0] === '4') return '#b54708';
+  return '#c4320a';
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.timers = [];
+    this.seq = 1;
+    this.dlPct = 0;
+    this.dlTimer = null;
+    this.chatEl = null;
+    this.chatRef = (el) => { this.chatEl = el; };
+    this.state = {
+      seg: 'files',
+      expanded: { projects: true, 'shop-api': true, downloads: true, workspace: true, patches: true, drawings: true },
+      tabs: [],
+      active: null,
+      route: 'lan',
+      routeMenu: false,
+      reconnecting: false,
+      panelOpen: false,
+      panelTab: 'term',
+      mdMode: 'preview',
+      patchState: 'pending',
+      mode: 'agent',
+      msgs: [],
+      busy: false,
+      input: '',
+      mentions: [],
+      started: false,
+      psAllowed: null,
+      canvasCreated: false,
+      blankCreated: false,
+      wState: 'open',
+      rState: 'open',
+      wLogsSeen: false,
+      patch: { worker: false, redis: false },
+      cmds: [],
+      transfers: [],
+      downloaded: false,
+      fresh: {},
+      tool: 'select',
+      logFollow: true,
+      hosts: [
+        { id: 'ipad', name: 'iPad 本机', addr: '本机文件 · 不需要网络', status: '始终可用', online: true, local: true },
+        { id: 'ubuntu-lab', name: 'ubuntu-lab', addr: 'ubuntu@192.0.2.20', status: '已连接', online: true, access: 'full' },
+        { id: 'mac-studio', name: 'mac-studio', addr: 'dev@192.0.2.31', status: '离线 · 3 天前连过', online: false, access: 'full' }
+      ],
+      newHostAccess: 'full',
+      currentHost: 'ubuntu-lab',
+      hostMenu: false,
+      hostNote: {},
+      modal: null,
+      newHostName: '',
+      authKind: 'key',
+      copied: false
+    };
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (this.chatEl && (prevState.msgs.length !== this.state.msgs.length || prevState.busy !== this.state.busy)) {
+      this.chatEl.scrollTop = this.chatEl.scrollHeight;
+    }
+  }
+
+  componentWillUnmount() {
+    this.timers.forEach((t) => clearTimeout(t));
+    if (this.dlTimer) clearInterval(this.dlTimer);
+  }
+
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+
+  now() {
+    const d = new Date();
+    const p = (n) => (n < 10 ? '0' : '') + n;
+    return p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  push(msg) {
+    const id = 'm' + (this.seq++);
+    this.setState((s) => ({ msgs: s.msgs.concat([Object.assign({ id: id }, msg)]) }));
+    return id;
+  }
+
+  setMsg(id, patch) {
+    this.setState((s) => ({ msgs: s.msgs.map((m) => (m.id === id ? Object.assign({}, m, patch) : m)) }));
+  }
+
+  addCmd(cmd, lines, exit) {
+    const entry = { id: 'c' + (this.seq++), cmd: cmd, at: this.now(), exit: exit, summary: lines.length + ' 行输出' };
+    this.setState((s) => ({ cmds: [entry].concat(s.cmds) }));
+  }
+
+  // 打开文件时，侧边栏切到文件所在的主机，并展开它的上级目录
+  openTab(id) {
+    this.setState((s) => {
+      const fresh = Object.assign({}, s.fresh);
+      delete fresh[id];
+      const expanded = Object.assign({}, s.expanded);
+      for (let p = PARENT[id]; p; p = PARENT[p]) expanded[p] = true;
+      return {
+        tabs: s.tabs.indexOf(id) >= 0 ? s.tabs : s.tabs.concat([id]), active: id, fresh: fresh,
+        expanded: expanded, currentHost: SECTION[id] === 'local' ? 'ipad' : 'ubuntu-lab', hostMenu: false
+      };
+    });
+  }
+
+  hostAccess(id) {
+    const h = this.state.hosts.find((x) => x.id === id);
+    return h && h.access ? h.access : 'full';
+  }
+
+  setHostAccess(id, access) {
+    this.setState((s) => ({ hosts: s.hosts.map((h) => (h.id === id ? Object.assign({}, h, { access: access }) : h)) }));
+  }
+
+  selectHost(id) {
+    const h = this.state.hosts.find((x) => x.id === id);
+    if (!h) return;
+    if (!h.online) {
+      this.setState((s) => ({ hostNote: Object.assign({}, s.hostNote, { [id]: '连接失败：主机不可达' }) }));
+      this.later(3000, () => this.setState((s) => {
+        const note = Object.assign({}, s.hostNote);
+        delete note[id];
+        return { hostNote: note };
+      }));
+      return;
+    }
+    this.setState({ currentHost: id, hostMenu: false, seg: 'files' });
+  }
+
+  closeTab(id) {
+    this.setState((s) => {
+      const i = s.tabs.indexOf(id);
+      const tabs = s.tabs.filter((t) => t !== id);
+      let active = s.active;
+      if (active === id) active = tabs.length ? tabs[Math.min(i, tabs.length - 1)] : null;
+      return { tabs: tabs, active: active };
+    });
+  }
+
+  toggleDir(id) {
+    this.setState((s) => ({ expanded: Object.assign({}, s.expanded, { [id]: !s.expanded[id] }) }));
+  }
+
+  send(textArg) {
+    const s = this.state;
+    if (s.busy) return;
+    const text = (textArg != null ? textArg : s.input).trim();
+    if (!text) return;
+    const mentions = s.mentions.slice();
+    this.setState({ input: '', mentions: [] });
+    if (!s.started) { this.startMain(text, mentions); return; }
+    this.push({ kind: 'user', text: text, mentions: mentions });
+    this.setState({ busy: true });
+    this.later(700, () => {
+      this.push({ kind: 'agent', text: '（原型演示）这条消息不会真的发给模型。可以点画布上的按钮继续体验，或者在左侧打开文件、点「发给 Agent」。' });
+      this.setState({ busy: false });
+    });
+  }
+
+  startMain(text, mentions) {
+    this.push({ kind: 'user', text: text, mentions: mentions });
+    this.setState({ busy: true, started: true });
+    this.later(600, () => this.push({ kind: 'agent', text: '好的，先看部署相关的文件。' }));
+    this.later(1000, () => this.push({ kind: 'tool', name: 'list_dir', arg: '/remote/ubuntu-lab/projects/shop-api', result: '4 项' }));
+    this.later(1400, () => this.push({ kind: 'tool', name: 'read_file', arg: 'shop-api/docker-compose.yml', result: '41 行', open: 'compose' }));
+    this.later(1800, () => this.push({ kind: 'tool', name: 'read_file', arg: 'shop-api/nginx/default.conf', result: '23 行', open: 'nginx-conf' }));
+    this.later(2400, () => {
+      const access = this.hostAccess('ubuntu-lab');
+      if (this.state.mode === 'ask' || access === 'readonly') {
+        this.push({ kind: 'agent', text: this.state.mode === 'ask' ? 'Ask 模式下没有 ssh_exec，我只根据配置文件来画。' : 'ubuntu-lab 设为只读，不能执行命令，我只根据配置文件来画。' });
+        this.afterPs(false);
+        return;
+      }
+      this.push({ kind: 'agent', text: '配置里有 5 个服务。我再看一下它们实际的运行状态。' });
+      if (access === 'confirm') {
+        this.push({ kind: 'approval', host: 'ubuntu-lab', cmd: 'docker compose ps', reason: '查看容器运行状态（只读）', action: 'ps', status: 'pending' });
+        this.setState({ busy: false });
+        return;
+      }
+      // 完全访问：直接执行
+      this.push({ kind: 'tool', name: 'ssh_exec', arg: 'ubuntu-lab · docker compose ps', result: 'exit 0' });
+      this.afterPs(true);
+    });
+  }
+
+  resolve(m, ok) {
+    if (m.status !== 'pending') return;
+    this.setMsg(m.id, { status: ok ? 'allowed' : 'denied', at: this.now() });
+    if (m.action === 'ps') this.afterPs(ok);
+    if (m.action === 'logs') this.afterLogs(ok);
+  }
+
+  afterPs(ok) {
+    this.setState({ psAllowed: ok, busy: true });
+    if (ok) {
+      this.addCmd('docker compose ps', PS_OUT, 0);
+      this.later(300, () => this.push({ kind: 'output', title: '$ docker compose ps', exit: 0, lines: PS_OUT }));
+      this.later(900, () => this.push({ kind: 'agent', text: 'worker 在反复重启，其他服务都正常。我把架构画到画布上，问题会标出来。' }));
+    } else {
+      this.later(300, () => this.push({ kind: 'agent', text: '好的，不执行命令。我只根据配置文件来画，运行状态先标成未知。' }));
+    }
+    this.later(1500, () => {
+      this.push({ kind: 'tool', name: 'create_canvas', arg: '“shop-api 架构” · iPad 本机 /drawings', result: '6 个节点', open: 'shop-canvas' });
+      this.setState((s) => ({ canvasCreated: true, expanded: Object.assign({}, s.expanded, { drawings: true }) }));
+      this.openTab('shop-canvas');
+    });
+    this.later(2100, () => {
+      this.push({ kind: 'agent', text: '画好了。图下面有 2 个需要你决定的问题，直接点画布上的按钮就行，结果会回到这里。' });
+      this.setState({ busy: false });
+    });
+  }
+
+  afterLogs(ok) {
+    this.setState({ busy: true });
+    if (ok) {
+      this.addCmd('docker compose logs --tail 40 worker', LOGS_OUT, 0);
+      this.later(300, () => this.push({ kind: 'output', title: '$ docker compose logs --tail 40 worker', exit: 0, lines: LOGS_OUT }));
+      this.later(1000, () => {
+        this.push({ kind: 'agent', text: '确认了：worker 解析不到 redis-cache 这个主机名，Celery 连不上 broker，重试 3 次后退出，再被 restart: always 拉起来。把 REDIS_URL 改成 redis://redis:6379/0 就行。需要的话，点画布上的「起草修复」。' });
+        this.setState({ wLogsSeen: true, busy: false });
+      });
+    } else {
+      this.later(300, () => {
+        this.push({ kind: 'agent', text: '好的，不读日志。只看配置的话，REDIS_URL 写错的可能性也很大。' });
+        this.setState({ busy: false });
+      });
+    }
+  }
+
+  canvasLogs() {
+    const s = this.state;
+    if (s.busy) return;
+    this.push({ kind: 'user', text: '查看 worker 最近日志', fromCanvas: true });
+    if (s.mode === 'ask') {
+      this.later(500, () => this.push({ kind: 'agent', text: 'Ask 模式下不能执行命令。切到 Agent 模式后再点一次。' }));
+      return;
+    }
+    const access = this.hostAccess('ubuntu-lab');
+    if (access === 'readonly') {
+      this.later(500, () => this.push({ kind: 'agent', text: 'ubuntu-lab 设为只读，不能执行命令。可以在左侧把 Agent 权限改成「完全访问」或「执行前确认」。' }));
+      return;
+    }
+    this.setState({ busy: true });
+    if (access === 'confirm') {
+      this.later(600, () => {
+        this.push({ kind: 'approval', host: 'ubuntu-lab', cmd: 'docker compose logs --tail 40 worker', reason: '读取 worker 最近 40 行日志（只读）', action: 'logs', status: 'pending' });
+        this.setState({ busy: false });
+      });
+      return;
+    }
+    this.later(500, () => {
+      this.push({ kind: 'tool', name: 'ssh_exec', arg: 'ubuntu-lab · docker compose logs --tail 40 worker', result: 'exit 0' });
+      this.afterLogs(true);
+    });
+  }
+
+  canvasDraft(which) {
+    const s = this.state;
+    if (s.busy) return;
+    this.push({ kind: 'user', text: which === 'worker' ? '起草修复：worker 的 REDIS_URL' : '起草修复：给 redis 挂载数据卷', fromCanvas: true });
+    if (s.mode === 'ask') {
+      this.later(500, () => this.push({ kind: 'agent', text: 'Ask 模式下不写文件。切到 Agent 模式后再试。' }));
+      return;
+    }
+    this.setState({ busy: true });
+    const patch = Object.assign({}, s.patch, { [which]: true });
+    this.later(600, () => {
+      this.push({ kind: 'tool', name: 'write_file', arg: '/workspace/patches/shop-api.diff · iPad 本机', result: '草稿', open: 'patch' });
+      this.setState((st) => ({
+        patch: Object.assign({}, st.patch, { [which]: true }),
+        [which === 'worker' ? 'wState' : 'rState']: 'drafted',
+        expanded: Object.assign({}, st.expanded, { workspace: true, patches: true }),
+        fresh: Object.assign({}, st.fresh, { patch: true })
+      }));
+    });
+    this.later(1000, () => this.push({ kind: 'diff', lines: patchLines(patch), open: 'patch' }));
+    this.later(1500, () => {
+      this.push({ kind: 'agent', text: '草稿只写在 iPad 本机的 workspace 里，服务器上的文件没动。确认没问题后，可以让我通过 SFTP 写回 docker-compose.yml，那一步会再请你确认。' });
+      this.setState({ busy: false });
+    });
+  }
+
+  startDownload() {
+    if (this.state.transfers.some((t) => t.id === 'bk')) return;
+    this.dlPct = 0;
+    this.setState((s) => ({ transfers: s.transfers.concat([{ id: 'bk', name: 'backup-2026-10-20.tar.gz', pct: 0, done: false }]) }));
+    this.dlTimer = setInterval(() => {
+      this.dlPct = Math.min(100, this.dlPct + 4);
+      const pct = this.dlPct;
+      const done = pct >= 100;
+      this.setState((s) => ({ transfers: s.transfers.map((t) => (t.id === 'bk' ? Object.assign({}, t, { pct: pct, done: done }) : t)) }));
+      if (done) {
+        clearInterval(this.dlTimer);
+        this.dlTimer = null;
+        this.setState((s) => ({
+          downloaded: true,
+          expanded: Object.assign({}, s.expanded, { downloads: true }),
+          fresh: Object.assign({}, s.fresh, { 'local-backup': true })
+        }));
+      }
+    }, 220);
+  }
+
+  pickRoute(id) {
+    this.setState({ route: id, routeMenu: false, reconnecting: true });
+    this.later(1100, () => this.setState({ reconnecting: false }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    let accent = this.props.accent ?? '#6965db';
+    if (!/^#[0-9a-fA-F]{6}$/.test(accent)) accent = '#6965db';
+    const accentSoft = mix(accent, 0.88);
+    const accentText = darken(accent, 0.25);
+    const route = ROUTES.find((r) => r.id === s.route) || ROUTES[0];
+
+    const visible = (id) => {
+      if (id === 'local-backup') return s.downloaded;
+      if (id === 'patches' || id === 'patch') return s.patch.worker || s.patch.redis;
+      if (id === 'shop-canvas') return s.canvasCreated;
+      return true;
+    };
+    const rows = [];
+    const flat = (nodes, depth) => {
+      nodes.forEach((n) => {
+        if (!visible(n.id)) return;
+        const f = F[n.id];
+        const isDir = !!n.children;
+        const open = isDir && !!s.expanded[n.id];
+        const sel = s.active === n.id;
+        rows.push({
+          key: n.id, isHeader: false, isItem: true, name: f.name,
+          indent: 10 + depth * 18,
+          chevRight: isDir && !open, chevDown: open,
+          iDir: isDir,
+          iCode: f.type === 'code' && f.lang !== 'diff',
+          iDiff: f.lang === 'diff',
+          iMd: f.type === 'md' || f.type === 'office', iImage: f.type === 'image', iPdf: f.type === 'pdf',
+          iLog: f.type === 'log', iArchive: f.type === 'archive', iCanvas: f.type === 'canvas',
+          iconColor: isDir ? '#4a78c9' : (f.lang === 'diff' ? '#1b6b34' : (f.type === 'canvas' ? accent : ICON_COLOR[f.type])),
+          bg: sel ? accentSoft : 'transparent',
+          fg: sel ? accentText : '#1c1c1e',
+          weight: sel ? 600 : 400,
+          isFresh: !!s.fresh[n.id], freshBg: accentSoft, freshFg: accentText,
+          onClick: isDir ? () => this.toggleDir(n.id) : () => this.openTab(n.id)
+        });
+        if (open) flat(n.children, depth + 1);
+      });
+    };
+    // 文件树只显示当前主机
+    const cur = s.hosts.find((h) => h.id === s.currentHost) || s.hosts[0];
+    if (cur.local) {
+      rows.push({ key: 'h-local', isHeader: true, isItem: false, label: 'IPAD 本机', pad: '6px 10px 4px' });
+      flat(LOCAL, 0);
+    } else if (cur.id === 'ubuntu-lab') {
+      rows.push({ key: 'h-remote', isHeader: true, isItem: false, label: 'UBUNTU-LAB · ~/', pad: '6px 10px 4px' });
+      flat(REMOTE, 0);
+    } else {
+      rows.push({ key: 'h-other', isHeader: true, isItem: false, label: cur.name.toUpperCase() + ' · ~/', pad: '6px 10px 4px' });
+      rows.push({ key: 'h-empty', isHeader: false, isItem: false, isNote: true, label: '（演示）这台主机没有示例文件。' });
+    }
+    const freshIn = (sec) => Object.keys(s.fresh).filter((k) => s.fresh[k] && SECTION[k] === sec).length;
+    const localFresh = freshIn('local');
+    const otherFresh = cur.local ? freshIn('remote') : localFresh;
+    const hostView = (h) => {
+      const isCur = h.id === cur.id;
+      const reconnecting = h.id === 'ubuntu-lab' && s.reconnecting;
+      const note = s.hostNote[h.id];
+      const fresh = h.local && !isCur ? localFresh : 0;
+      let status = h.status;
+      if (h.id === 'ubuntu-lab') status = reconnecting ? '重连中…' : '已连接 · ' + route.short;
+      return {
+        key: h.id, name: h.name, addr: h.addr, status: note || status,
+        statusShort: h.local ? '本机' : (reconnecting ? '重连中' : (h.online ? '已连接' : '离线')),
+        dot: note ? '#b42318' : (reconnecting ? '#c26a00' : (h.online ? '#2f9e44' : '#a1a1a8')),
+        noteColor: note ? '#b42318' : '#45454c',
+        isLocal: !!h.local, isRemote: !h.local, isCur: isCur,
+        hasRoutes: h.id === 'ubuntu-lab', isPlainRemote: !h.local && h.id !== 'ubuntu-lab',
+        accessLine: h.local ? '' : 'Agent：' + ACCESS_LABEL[h.access || 'full'],
+        border: isCur ? accent : '#e3e3e8', bg: isCur ? accentSoft : 'transparent',
+        iconBg: isCur ? accentSoft : '#f0f0f3', iconFg: isCur ? accentText : '#45454c',
+        hasFresh: fresh > 0, freshText: '新 ' + fresh, freshBg: accentSoft, freshFg: accentText, check: accentText,
+        pick: () => this.selectHost(h.id)
+      };
+    };
+
+    const tabItems = s.tabs.map((id) => {
+      const f = F[id];
+      const on = id === s.active;
+      return {
+        key: id, name: f.name, isCanvas: f.type === 'canvas', isFile: f.type !== 'canvas',
+        bg: on ? '#ffffff' : 'transparent', shadow: on ? 'inset 0 -2px 0 ' + accent : 'none',
+        fg: on ? '#1c1c1e' : '#45454c', weight: on ? 600 : 400,
+        iconColor: f.type === 'canvas' ? accent : '#6e6e75',
+        select: () => this.setState({ active: id }),
+        close: () => this.closeTab(id),
+        closeLabel: '关闭 ' + f.name
+      };
+    });
+
+    const af = s.active ? F[s.active] : null;
+    const type = af ? af.type : null;
+    const isLocal = af ? SECTION[s.active] === 'local' : false;
+
+    let codeLines = [];
+    if (type === 'code' || (type === 'md' && s.mdMode === 'source')) {
+      const src = s.active === 'patch' ? { lang: 'diff', lines: patchLines(s.patch) } : CODE[s.active];
+      codeLines = src.lines.map((t, i) => ({ key: 'l' + i, n: i + 1, toks: tokenize(t, src.lang), bg: src.lang === 'diff' ? diffBg(t) : 'transparent' }));
+    }
+
+    const crumbs = [];
+    if (af) {
+      const chain = [];
+      let p = s.active;
+      while (p) { chain.unshift(F[p].name); p = PARENT[p]; }
+      chain.unshift(isLocal ? 'iPad 本机' : 'ubuntu-lab');
+      chain.forEach((n, i) => {
+        const last = i === chain.length - 1;
+        crumbs.push({ key: 'c' + i, name: n, sep: i > 0, fg: last ? '#1c1c1e' : '#5f5f66', weight: last ? 600 : 400 });
+      });
+    }
+
+    const bk = s.transfers.find((t) => t.id === 'bk');
+    const isLocalArchive = s.active === 'local-backup';
+    const known = s.psAllowed === true;
+
+    const msgItems = s.msgs.map((m) => {
+      const o = Object.assign({}, m);
+      o.key = m.id;
+      o.isUser = m.kind === 'user';
+      o.isAgent = m.kind === 'agent';
+      o.isTool = m.kind === 'tool';
+      o.isApproval = m.kind === 'approval';
+      o.isOutput = m.kind === 'output';
+      o.isDiff = m.kind === 'diff';
+      o.userBg = accentSoft;
+      o.accent = accent;
+      o.fromCanvas = !!m.fromCanvas;
+      o.mentionItems = (m.mentions || []).map((id) => ({ key: id, name: F[id].name }));
+      o.hasMentions = o.mentionItems.length > 0;
+      o.hasOpen = !!m.open;
+      o.openIt = m.open ? () => this.openTab(m.open) : null;
+      o.openLabel = m.open ? '打开 ' + F[m.open].name : '';
+      o.isPending = m.status === 'pending';
+      o.isAllowed = m.status === 'allowed';
+      o.isDenied = m.status === 'denied';
+      o.border = m.status === 'pending' ? accent : '#e3e3e8';
+      o.approvalNote = 'ubuntu-lab 的 Agent 权限是「执行前确认」，每条命令都要你同意。危险命令在「完全访问」下也会这样问。';
+      o.allow = () => this.resolve(m, true);
+      o.deny = () => this.resolve(m, false);
+      o.exitText = m.kind === 'output' ? 'exit ' + m.exit : '';
+      o.lineItems = (m.lines || []).map((t, i) => ({ key: 'o' + i, t: t, bg: m.kind === 'diff' ? diffBg(t) : 'transparent', c: m.kind === 'diff' ? tokenize(t, 'diff')[0].c : '#1c1c1e' }));
+      return o;
+    });
+
+    const canvasItems = [];
+    if (s.canvasCreated) canvasItems.push({ key: 'shop', name: 'shop-api 架构', meta: 'Agent 创建 · iPad 本机', iconBg: accentSoft, iconFg: accentText, open: () => this.openTab('shop-canvas') });
+    canvasItems.push({ key: 'old', name: 'old-architecture.excalidraw', meta: 'ubuntu-lab · ~/diagrams', iconBg: '#f0f0f3', iconFg: '#45454c', open: () => this.openTab('old-arch') });
+    if (s.blankCreated) canvasItems.push({ key: 'blank', name: '未命名画布', meta: 'iPad 本机', iconBg: '#f0f0f3', iconFg: '#45454c', open: () => this.openTab('blank-canvas') });
+
+    const segStyle = (on) => ({ bg: on ? '#ffffff' : 'transparent', shadow: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none' });
+    const sf = segStyle(s.seg === 'files');
+    const sh = segStyle(s.seg === 'hosts');
+    const sc = segStyle(s.seg === 'canvas');
+    const ma = segStyle(s.mode === 'agent');
+    const mk = segStyle(s.mode === 'ask');
+
+    const xferActive = !!bk && !bk.done;
+    // 没有打开文件时，Agent 对话铺满侧边栏以外的区域
+    const chatFull = !af;
+    const canSend = !s.busy && s.input.trim() !== '';
+    const recentItems = RECENT.map((id) => {
+      const f = F[id];
+      const dirs = [];
+      let p = PARENT[id];
+      while (p) { dirs.unshift(F[p].name); p = PARENT[p]; }
+      return {
+        key: id, name: f.name, where: 'ubuntu-lab · ~/' + dirs.join('/'),
+        iCode: f.type === 'code', iLog: f.type === 'log', iPdf: f.type === 'pdf', iCanvas: f.type === 'canvas',
+        iconColor: f.type === 'canvas' ? accent : ICON_COLOR[f.type],
+        open: () => this.openTab(id)
+      };
+    });
+    const newHostShown = s.newHostName.trim() || 'build-server';
+
+    return {
+      accent: accent, accentSoft: accentSoft, accentText: accentText,
+      segFiles: s.seg === 'files', segHosts: s.seg === 'hosts', segCanvas: s.seg === 'canvas',
+      segFilesBg: sf.bg, segFilesShadow: sf.shadow, segHostsBg: sh.bg, segHostsShadow: sh.shadow, segCanvasBg: sc.bg, segCanvasShadow: sc.shadow,
+      segToFiles: () => this.setState({ seg: 'files' }),
+      segToHosts: () => this.setState({ seg: 'hosts' }),
+      segToCanvas: () => this.setState({ seg: 'canvas' }),
+
+      rows: rows,
+      connDot: s.reconnecting ? '#c26a00' : '#2f9e44',
+      connShort: s.reconnecting ? '重连中' : '已连接',
+      connText: s.reconnecting ? '正在通过 ' + route.label + ' 重新连接 ubuntu-lab…' : 'ubuntu-lab · SSH / SFTP 已连接',
+      routeLabel: route.label,
+      routeMenu: s.routeMenu,
+      toggleRouteMenu: () => this.setState({ routeMenu: !s.routeMenu, hostMenu: false }),
+      closeRouteMenu: () => this.setState({ routeMenu: false }),
+      routeItems: ROUTES.map((r) => ({ key: r.id, label: r.label, detail: r.detail, on: r.id === s.route, bg: r.id === s.route ? accentSoft : 'transparent', check: accentText, pick: () => this.pickRoute(r.id) })),
+
+      hostItems: s.hosts.map(hostView),
+      cur: hostView(cur),
+      hostMenu: s.hostMenu,
+      toggleHostMenu: () => this.setState({ hostMenu: !s.hostMenu, routeMenu: false }),
+      closeHostMenu: () => this.setState({ hostMenu: false }),
+      manageHosts: () => this.setState({ hostMenu: false, seg: 'hosts' }),
+      hasOtherFresh: otherFresh > 0,
+      otherFreshText: (cur.local ? '远程 ' : 'iPad 新 ') + otherFresh,
+      openAddHost: () => this.setState({ modal: 'form', newHostName: '', authKind: 'key', copied: false, newHostAccess: 'full' }),
+
+      canvasItems: canvasItems,
+      newCanvas: () => { this.setState({ blankCreated: true }); this.openTab('blank-canvas'); },
+
+      tabItems: tabItems,
+      hasActive: !!af,
+      crumbs: crumbs,
+      activeName: af ? af.name : '',
+      activeBadge: !af ? '' : (type === 'canvas' ? '可编辑画布'
+        : (s.active === 'patch' ? 'Agent 草稿 · 待确认'
+        : ((type === 'code' || type === 'md') ? (isLocal ? 'VS Code · iPad 本机' : 'VS Code · 写回服务器')
+        : (type === 'office' ? '系统预览 · 离线' : (isLocal ? 'iPad 本机文件' : '原生预览'))))),
+      isMdTab: type === 'md',
+      mdPreview: s.mdMode !== 'source',
+      mdSource: s.mdMode === 'source',
+      mdPrevBg: s.mdMode !== 'source' ? '#ffffff' : 'transparent',
+      mdPrevShadow: s.mdMode !== 'source' ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
+      mdSrcBg: s.mdMode === 'source' ? '#ffffff' : 'transparent',
+      mdSrcShadow: s.mdMode === 'source' ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
+      mdToPreview: () => this.setState({ mdMode: 'preview' }),
+      mdToSource: () => this.setState({ mdMode: 'source' }),
+      showOffice: type === 'office',
+      showPatchBar: s.active === 'patch',
+      patchPending: s.patchState === 'pending',
+      patchCount: (s.patch.worker ? 1 : 0) + (s.patch.redis ? 1 : 0),
+      patchNote: s.patchState === 'applied' ? '已写入 ubuntu-lab，并重启了 worker' : (s.patchState === 'rejected' ? '已放弃，服务器上的文件没有改动' : '还没有写入服务器，确认后才会改'),
+      acceptPatch: () => {
+        this.setState({ patchState: 'applied' });
+        this.addCmd('git apply ~/shop-api.diff && docker compose up -d worker', ['Recreating shop-api-worker-1 ... done'], 0);
+        this.push({ kind: 'agent', text: '改动已写入 ubuntu-lab，worker 已按新配置重启。' });
+      },
+      rejectPatch: () => {
+        this.setState({ patchState: 'rejected' });
+        this.push({ kind: 'agent', text: '好的，这份改动先不写入。草稿还留在 iPad 本机 › workspace › patches。' });
+      },
+      panelTerm: s.panelTab === 'term',
+      panelTermShadow: s.panelTab === 'term' ? 'inset 0 -2px 0 ' + accent : 'none',
+      panelToTerm: () => this.setState({ panelTab: 'term' }),
+      termHost: cur.name,
+      termLines: TERM_LINES.map((l, i) => ({ key: 't' + i, t: l.t, c: l.c })),
+      termPrompt: 'ubuntu@ubuntu-lab:~/projects/shop-api$ ',
+      extCount: EXTENSIONS.filter((e) => e.on).length,
+      openExt: () => this.setState({ modal: 'ext', hostMenu: false, routeMenu: false }),
+      modalExt: s.modal === 'ext',
+      extItems: EXTENSIONS.map((e, i) => ({ key: 'e' + i, badge: e.badge, name: e.name, detail: e.detail, state: e.state, bg: e.bg, fg: e.fg, stateColor: e.on ? '#1f7a3d' : '#8e8e93' })),
+      activeSize: af ? af.size : '',
+      mentionActive: () => { if (s.active && s.mentions.indexOf(s.active) < 0) this.setState({ mentions: s.mentions.concat([s.active]) }); },
+      panelOpen: s.panelOpen,
+      panelBtnBg: s.panelOpen ? accentSoft : '#ffffff',
+      togglePanel: () => this.setState({ panelOpen: !s.panelOpen }),
+
+      showCode: type === 'code' || (type === 'md' && s.mdMode === 'source'),
+      showMd: type === 'md' && s.mdMode !== 'source',
+      showImage: type === 'image',
+      showPdf: type === 'pdf',
+      showLog: type === 'log',
+      showArchive: type === 'archive',
+      showCanvasShop: type === 'canvas' && af.canvas === 'shop',
+      showCanvasOld: type === 'canvas' && af.canvas === 'old',
+      showCanvasBlank: type === 'canvas' && af.canvas === 'blank',
+
+      codeLines: codeLines,
+      mdBlocks: MD.map((b, i) => ({ key: 'b' + i, h1: b.t === 'h1', h2: b.t === 'h2', p: b.t === 'p', li: b.t === 'li', pre: b.t === 'pre', text: b.text, code: b.code || '' })),
+      pdfBars: PDF_BARS.map((w, i) => ({ key: 'p' + i, w: w, mt: PDF_GAPS[i] || '0px' })),
+      logLines: LOG_RAW.map((l, i) => {
+        const mm = /^(.*?" )(\d{3})( .*)$/.exec(l);
+        return mm ? { key: 'g' + i, pre: mm[1], code: mm[2], post: mm[3], c: logColor(mm[2]) } : { key: 'g' + i, pre: l, code: '', post: '', c: '#1c1c1e' };
+      }),
+      logFollow: s.logFollow,
+      toggleFollow: () => this.setState({ logFollow: !s.logFollow }),
+
+      archiveIdle: type === 'archive' && !isLocalArchive && !bk,
+      archiveBusy: type === 'archive' && !isLocalArchive && !!bk && !bk.done,
+      archiveDone: type === 'archive' && (isLocalArchive || (!!bk && bk.done)),
+      archiveShowLocal: !isLocalArchive,
+      startDownload: () => this.startDownload(),
+      openLocalBackup: () => this.openTab('local-backup'),
+      dlWidth: (bk ? bk.pct : 0) + '%',
+      dlText: bk ? (bk.pct * 0.012).toFixed(2) + ' GB / 1.2 GB' : '',
+      dlSpeed: route.speed + ' · ' + route.short,
+
+      toolItems: TOOLS.map((t) => ({
+        key: t.id, label: t.label, on: s.tool === t.id,
+        bg: s.tool === t.id ? accentSoft : 'transparent', fg: s.tool === t.id ? accentText : '#1c1c1e',
+        isSelect: t.id === 'select', isRect: t.id === 'rect', isArrow: t.id === 'arrow', isText: t.id === 'text', isPen: t.id === 'pen', isEraser: t.id === 'eraser',
+        pick: () => this.setState({ tool: t.id })
+      })),
+      shopSubtitle: known ? '由 Agent 根据 docker-compose.yml、nginx/default.conf 和 docker compose ps 生成 · 可以直接编辑' : '由 Agent 根据 docker-compose.yml 和 nginx/default.conf 生成，没有读取运行状态 · 可以直接编辑',
+      okText: known ? '● 运行中' : '状态未知',
+      okColor: known ? '#1f7a3d' : '#5f5f66',
+      workerStatus: known ? '● 重启中 ×3' : '状态未知',
+      workerColor: known ? '#b54708' : '#5f5f66',
+      workerBorder: known && s.wState !== 'ignored' ? '#b54708' : '#1c1c1e',
+      wrStroke: known ? '#b54708' : '#45454c',
+      wrDash: known ? '6 6' : 'none',
+      redisNote: s.rState === 'ignored' ? (known ? '● 运行中' : '状态未知') : '无数据卷',
+      redisColor: s.rState === 'ignored' ? (known ? '#1f7a3d' : '#5f5f66') : '#b54708',
+
+      wBody: known ? '1 小时内重启了 3 次。配置里 REDIS_URL 写的是 redis-cache，但服务名是 redis。' : '配置里 REDIS_URL 写的是 redis-cache，但服务名是 redis，worker 很可能连不上。',
+      wLogsSeen: s.wLogsSeen,
+      wActionable: s.wState === 'open',
+      wCanLogs: !s.wLogsSeen,
+      wDrafted: s.wState === 'drafted',
+      wIgnored: s.wState === 'ignored',
+      wLogs: () => this.canvasLogs(),
+      wDraft: () => this.canvasDraft('worker'),
+      wIgnore: () => this.setState({ wState: 'ignored' }),
+      wUndo: () => this.setState({ wState: 'open' }),
+      rActionable: s.rState === 'open',
+      rDrafted: s.rState === 'drafted',
+      rIgnored: s.rState === 'ignored',
+      rDraft: () => this.canvasDraft('redis'),
+      rIgnore: () => this.setState({ rState: 'ignored' }),
+      rUndo: () => this.setState({ rState: 'open' }),
+      openPatch: () => this.openTab('patch'),
+
+      panelCmd: s.panelTab === 'cmd',
+      panelXfer: s.panelTab === 'xfer',
+      panelCmdShadow: s.panelTab === 'cmd' ? 'inset 0 -2px 0 ' + accent : 'none',
+      panelXferShadow: s.panelTab === 'xfer' ? 'inset 0 -2px 0 ' + accent : 'none',
+      panelToCmd: () => this.setState({ panelTab: 'cmd' }),
+      panelToXfer: () => this.setState({ panelTab: 'xfer' }),
+      cmdCount: s.cmds.length ? '(' + s.cmds.length + ')' : '',
+      xferCount: s.transfers.length ? '(' + s.transfers.length + ')' : '',
+      noCmds: s.cmds.length === 0,
+      noXfers: s.transfers.length === 0,
+      cmdItems: s.cmds.map((c) => ({ key: c.id, cmd: '$ ' + c.cmd, meta: 'ubuntu-lab · ' + c.at + ' · exit ' + c.exit + ' · ' + c.summary })),
+      xferItems: s.transfers.map((t) => ({ key: t.id, name: t.name, width: t.pct + '%', bar: t.done ? '#1f7a3d' : accent, text: t.done ? '已完成 · iPad 本机 › Downloads' : t.pct + '% · ' + route.speed })),
+
+      modeAgent: s.mode === 'agent', modeAsk: s.mode === 'ask',
+      modeAgentBg: ma.bg, modeAgentShadow: ma.shadow, modeAskBg: mk.bg, modeAskShadow: mk.shadow,
+      modeToAgent: () => this.setState({ mode: 'agent' }),
+      modeToAsk: () => this.setState({ mode: 'ask' }),
+      chatRef: this.chatRef,
+      chatEmptyHero: chatFull && s.msgs.length === 0,
+      chatEmptyCompact: !chatFull && s.msgs.length === 0,
+      recentItems: recentItems,
+      agentWidth: chatFull ? '1090px' : '372px',
+      agentBg: chatFull ? '#ffffff' : '#fafafb',
+      agentBorder: chatFull ? 'transparent' : '#e3e3e8',
+      chatPad: chatFull ? '24px 32px' : '16px',
+      composerPad: chatFull ? '8px 32px 20px' : '12px',
+      composerBorder: chatFull ? 'transparent' : '#e3e3e8',
+      msgItems: msgItems,
+      busy: s.busy,
+      suggestMain: () => this.send(DEFAULT_ASK),
+      input: s.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => {
+        const composing = (e.nativeEvent && e.nativeEvent.isComposing) || e.keyCode === 229;
+        if (e.key === 'Enter' && !e.shiftKey && !composing) { e.preventDefault(); this.send(); }
+      },
+      sendClick: () => this.send(),
+      sendDisabled: !canSend,
+      sendBg: canSend ? accent : '#c7c7cf',
+      sendCursor: canSend ? 'pointer' : 'default',
+      hasMentionChips: s.mentions.length > 0,
+      mentionChips: s.mentions.map((id) => ({ key: id, name: F[id].name, removeLabel: '移除 ' + F[id].name, remove: () => this.setState({ mentions: this.state.mentions.filter((x) => x !== id) }) })),
+      accessHint: s.mode !== 'agent' ? 'Ask 模式只读：没有 ssh_exec，也不能写文件' : ACCESS_HINT[this.hostAccess('ubuntu-lab')],
+      accessItems: cur.local ? [] : ACCESS.map((a) => ({
+        key: a.id, label: a.label, on: (cur.access || 'full') === a.id,
+        bg: (cur.access || 'full') === a.id ? '#ffffff' : 'transparent',
+        shadow: (cur.access || 'full') === a.id ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
+        pick: () => this.setHostAccess(cur.id, a.id)
+      })),
+      accessDetail: cur.local ? '' : ACCESS_DETAIL[cur.access || 'full'],
+      newHostAccess: s.newHostAccess,
+      onNewHostAccess: (e) => this.setState({ newHostAccess: e.target.value }),
+      newHostAccessDetail: ACCESS_DETAIL[s.newHostAccess],
+
+      xferActive: xferActive,
+      xferStatus: xferActive ? '下载中 ' + bk.pct + '%' : '',
+      ctxPct: Math.min(64, 6 + s.msgs.length * 2) + '%',
+
+      modalOpen: !!s.modal,
+      modalForm: s.modal === 'form',
+      modalFp: s.modal === 'fp',
+      newHostName: s.newHostName,
+      newHostShown: newHostShown,
+      onHostName: (e) => this.setState({ newHostName: e.target.value }),
+      authKey: s.authKind === 'key',
+      authPw: s.authKind === 'pw',
+      keyBorder: s.authKind === 'key' ? accent : '#e3e3e8',
+      pwBorder: s.authKind === 'pw' ? accent : '#e3e3e8',
+      pickKey: () => this.setState({ authKind: 'key' }),
+      pickPw: () => this.setState({ authKind: 'pw' }),
+      closeModal: () => this.setState({ modal: null }),
+      modalNext: () => this.setState({ modal: 'fp' }),
+      copyKey: () => this.setState({ copied: true }),
+      copyLabel: s.copied ? '已复制' : '复制',
+      trustHost: () => this.setState((st) => ({
+        modal: null,
+        seg: 'hosts',
+        hosts: st.hosts.concat([{ id: 'h' + (this.seq++), name: newHostShown, addr: 'ubuntu@192.0.2.40', status: '已连接 · 指纹已固定', online: true, access: st.newHostAccess }])
+      }))
+    };
+  }
+}
+
+
+// ---- 启动：挂载原型、缩放适配窗口、主题色切换 ----
+(function () {
+  var stage = document.getElementById('stage');
+  var board = document.getElementById('board');
+  var fitBtn = document.getElementById('fit-toggle');
+  var fit = true;
+  var handle = DC.mount(Component, document.getElementById('tpl'), board, { accent: '#6965db' });
+  window.__proto = handle;
+
+  function layout() {
+    var bar = document.getElementById('topbar').offsetHeight;
+    var s = 1;
+    if (fit) s = Math.min(1, (window.innerWidth - 32) / 1376, (window.innerHeight - bar - 32) / 1032);
+    s = Math.max(s, 0.3);
+    board.style.transform = 'scale(' + s + ')';
+    stage.style.width = Math.round(1376 * s) + 'px';
+    stage.style.height = Math.round(1032 * s) + 'px';
+    fitBtn.textContent = fit ? '按实际大小显示' : '缩放到窗口大小';
+  }
+  fitBtn.addEventListener('click', function () { fit = !fit; layout(); });
+  window.addEventListener('resize', layout);
+  layout();
+
+  document.querySelectorAll('.swatch').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.swatch').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      handle.setProps({ accent: b.dataset.color });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function () { location.reload(); });
+})();
+
+</script>
+</body>
+</html>

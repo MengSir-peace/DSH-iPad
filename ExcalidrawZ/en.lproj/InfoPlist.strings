@@ -1,0 +1,2 @@
+/* Camera permission prompt */
+"NSCameraUsageDescription" = "DSH-iPad uses the camera to scan the pairing code shown on your computer.";

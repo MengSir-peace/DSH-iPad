@@ -1,0 +1,3810 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "newFolderDrive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "放在哪个云盘" } }
+      }
+    },
+    "driveUploadToTop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload to Drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传到云盘" } }
+      }
+    },
+    "cloudDriveCopyAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy OSS Address" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制 OSS 地址" } }
+      }
+    },
+    "cloudDriveSettingsEllipsis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Drive Settings…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云盘设置…" } }
+      }
+    },
+    "cloudDriveRemove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove This Drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "移除这个云盘" } }
+      }
+    },
+    "cloudDriveRemoveConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove “%@”?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "移除「%@」？" } }
+      }
+    },
+    "cloudAccessFullDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent changes files in this drive and runs commands there freely; anything outside the drive asks first. In Agent Auto nothing asks." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 可以直接改这个云盘里的文件、在里面执行命令；要动云盘以外的东西会先问你。输入框选 Agent Auto 时什么都不问。" } }
+      }
+    },
+    "cloudAccessConfirmCommandsDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent reads the drive freely, but writing a file or running a command that changes something asks here first, even in Agent Auto." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 可以直接读云盘里的文件；写文件、执行会改动东西的命令，都要先在这里确认，Agent Auto 也一样。" } }
+      }
+    },
+    "cloudAccessReadOnlyDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent can only read files in this drive. Writing files and commands that change something are refused without asking." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 只能读这个云盘里的文件；写文件、会改动东西的命令一律拒绝，不会问你。" } }
+      }
+    },
+    "cloudHintLocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent in “%@” only reads files; it changes nothing" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "「%@」里的 Agent 只读文件，不会改动任何东西" } }
+      }
+    },
+    "cloudHintConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent in “%@” reads freely; anything that changes something asks here first" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "「%@」里的 Agent 直接读文件；改动任何东西前都会先在这里问你" } }
+      }
+    },
+    "cloudHintWorkspace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent in “%@” changes files in the drive freely; anything outside it asks first" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "「%@」里的 Agent 可以直接改云盘里的文件；动云盘以外的东西会先问你" } }
+      }
+    },
+    "cloudHintFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent Auto: the agent in “%@” no longer asks before anything" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent Auto：「%@」里的 Agent 做任何操作都不再询问" } }
+      }
+    },
+    "cloudErrorFolderExists": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A folder with that name is already in the drive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云盘里已经有同名的文件夹了。" } }
+      }
+    },
+    "cloudErrorFolderBusy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "An Agent is working in the drive. Change folders once this turn is over." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 正在云盘里工作，等这一轮结束再改文件夹。" } }
+      }
+    },
+    "driveDeleteFolderConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete “%@”?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除「%@」？" } }
+      }
+    },
+    "driveDeleteFolderHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The folder and its files go from the drive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件夹和里面的文件会从云盘删除。" } }
+      }
+    },
+    "driveAgentPlace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent：%@" } }
+      }
+    },
+    "driveTaskInFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the folder “%@”: " } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在「%@」文件夹里：" } }
+      }
+    },
+    "driveFolderInDrive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the drive only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只在云盘里" } }
+      }
+    },
+    "modelSettingsNoBalance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "the account has no credit left; top it up with the model provider" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "账户余额不足，请到模型服务商充值" } }
+      }
+    },
+    "modelSettingsUnreachable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "can't reach the service" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连不上这个服务" } }
+      }
+    },
+    "cloudErrorNoBalance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The model account has no credit left, so the Agent stopped. Top it up with the model provider, then tap Retry. (%@)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型账户余额不足，Agent 停下了。到模型服务商充值后点「重试」即可。（%@）" } }
+      }
+    },
+    "newFolderTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New cloud folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建云端文件夹" } }
+      }
+    },
+    "newFolderHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The new folder is in the drive only. Upload files or start a task: the cloud’s Agent works on the whole drive and rests when idle." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建的文件夹只在云盘里。上传文件、新建任务，云端的 Agent 能用到整个云盘；闲置时自动休息。" } }
+      }
+    },
+    "newFolderName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Folder name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件夹名" } }
+      }
+    },
+    "newFolderNamePlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "For example, Q3 review" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "例如 渠道复盘" } }
+      }
+    },
+    "newFolderCreate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Create" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "创建" } }
+      }
+    },
+    "newFolderCreating": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Creating…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在创建…" } }
+      }
+    },
+    "cloudSettingsNewFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New cloud folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建云端文件夹" } }
+      }
+    },
+    "cloudSettingsDeleteFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除文件夹" } }
+      }
+    },
+    "cloudPickDetailCloudOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The Agent sees the whole drive and runs in the cloud." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 能看到整个云盘，在云端执行。" } }
+      }
+    },
+    "locationNewCloudFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New Folder…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建文件夹…" } }
+      }
+    },
+    "locationNewCloudFolderDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the drive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只在云盘里。" } }
+      }
+    },
+    "cloudErrorBadTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The name can’t be empty or contain /." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名字不能为空，也不能包含 /。" } }
+      }
+    },
+    "cloudApprovalReason": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The Agent says: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 的理由：%@" } }
+      }
+    },
+    "syncedNoticeRestartDesktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open DSH-iPad on the computer again so this folder can come back to it." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在电脑上重新打开 DSH-iPad，这个文件夹才能回到电脑。" } }
+      }
+    },
+    "syncedStatusCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the cloud · working" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端 · 工作中" } }
+      }
+    },
+    "syncedNewTask": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New Task Here" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在这里新建任务" } }
+      }
+    },
+    "cloudDriveDefaultName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云盘" } }
+      }
+    },
+    "workbenchAddDrive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add cloud drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加云盘" } }
+      }
+    },
+    "cloudDriveDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connected · %@ folders" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已连接 · %@ 个文件夹" } }
+      }
+    },
+    "locationAddDriveDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter the drive's address and access token; its folders and tasks then show up here." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "填云盘地址和访问令牌；之后云盘里的文件夹和任务都在这里。" } }
+      }
+    },
+    "addDriveSoloHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The drive lives in your own OSS bucket and its Agent runs in your Function Compute sandboxes, with no server in between. A sandbox is deleted 5 minutes after its last turn and started again when needed." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云盘放在你自己的 OSS bucket 里，Agent 在你的函数计算云沙箱里跑，中间不经过任何服务器。沙箱在最后一轮结束 5 分钟后自动删除，下次用时再起。" } }
+      }
+    },
+    "soloRegion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Region" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "地域" } }
+      }
+    },
+    "soloBucket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Bucket" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Bucket" } }
+      }
+    },
+    "soloPrefix": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Prefix" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "前缀" } }
+      }
+    },
+    "soloAccessKeyID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "AccessKey ID" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "AccessKey ID" } }
+      }
+    },
+    "soloAccessKeySecret": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "AccessKey Secret" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "AccessKey Secret" } }
+      }
+    },
+    "soloSandboxKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sandbox API key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云沙箱 API Key" } }
+      }
+    },
+    "soloRoleArn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "RAM role ARN (optional)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "RAM 角色 ARN（可选）" } }
+      }
+    },
+    "soloRoleHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "With a role, the sandbox gets temporary credentials for this prefix only. Without one it gets the AccessKey above." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "填了角色，沙箱只拿到这个前缀的临时凭据；不填，沙箱拿到的就是上面的 AccessKey。" } }
+      }
+    },
+    "soloOSSRefused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "OSS refused: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "OSS 拒绝了请求：%@" } }
+      }
+    },
+    "soloSandboxRefused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The sandbox service refused: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云沙箱服务拒绝了请求：%@" } }
+      }
+    },
+    "addDriveTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add cloud drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加云盘" } }
+      }
+    },
+    "addDriveName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名字" } }
+      }
+    },
+    "addDriveConnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connect" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接" } }
+      }
+    },
+    "addDriveConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接中…" } }
+      }
+    },
+    "cloudSettingsDisconnectHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This device stops showing the drive. What is in the bucket stays." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台设备不再显示这个云盘，bucket 里的内容保留。" } }
+      }
+    },
+    "driveEmpty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No folders yet. Tap + to make one." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有文件夹，点 ＋ 新建一个。" } }
+      }
+    },
+    "driveUsageUsed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ used" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已用 %@" } }
+      }
+    },
+    "syncedRenameFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rename…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重命名…" } }
+      }
+    },
+    "syncedDeleteFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete folder…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除文件夹…" } }
+      }
+    },
+    "syncedCopyBadge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "副本" } }
+      }
+    },
+    "syncedNoticeBothChanged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Both sides changed “%@”. Both versions were kept." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "两边都改了「%@」，都留着了" } }
+      }
+    },
+    "syncedNoticeKeptModified": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "“%@” was deleted on one side and edited on the other. The edited one stays." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "「%@」一边删了一边改了，保留了改过的" } }
+      }
+    },
+    "syncedNoticeCaseCollision": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Two files differ only by case, so “%@” was renamed." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "有两个文件只差大小写，「%@」改了名" } }
+      }
+    },
+    "syncedNoticeDiverged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Both sides added to a task. The extra part became a branch." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "两边都往任务里加了内容，多出来的存成了分支" } }
+      }
+    },
+    "syncedNoticeMassDelete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sync paused: this would delete %@ of %@ files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "同步已暂停：这次要删除 %@ / %@ 个文件" } }
+      }
+    },
+    "syncedNoticeNoSpace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud is out of space." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端空间不足" } }
+      }
+    },
+    "syncedNoticeOversized": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Too large to sync: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件太大，没有同步：%@" } }
+      }
+    },
+    "syncedNoticeFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sync failed, trying again: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "同步失败，正在重试：%@" } }
+      }
+    },
+    "syncedNoticeRestore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Restore these files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "恢复这些文件" } }
+      }
+    },
+    "syncedNoticeContinue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Yes, delete them" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "确实要删，继续" } }
+      }
+    },
+    "syncedNoticeView": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "View" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "查看" } }
+      }
+    },
+    "syncedNoticeDismiss": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "OK" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "知道了" } }
+      }
+    },
+    "syncedSourceCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "From the cloud · latest · read-only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "来自云端 · 最新 · 只读" } }
+      }
+    },
+    "syncedSourceRevision": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "From %@ · synced %@ · read-only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "来自 %@ · %@ 同步的版本 · 只读" } }
+      }
+    },
+    "syncedReadOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read-only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只读" } }
+      }
+    },
+    "cloudTaskNeedsYou": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Needs you" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "需要你" } }
+      }
+    },
+    "cloudTaskRunningInCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running in the cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端运行中" } }
+      }
+    },
+    "cloudTaskResting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the cloud · resting" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在云端 · 休息中" } }
+      }
+    },
+    "syncedStatusResting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the cloud · resting; a message wakes it" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端 · 休息中，发消息时自动唤醒" } }
+      }
+    },
+    "cloudWaitStarting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Starting the cloud, about 20 seconds. Type now; it sends once it’s up." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在启动云端，大约 20 秒。可以先打字，好了就发。" } }
+      }
+    },
+    "cloudErrorLockHeld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The Agent is changing this file. Try again when its turn ends." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 正在改这个文件，等这一轮结束再试。" } }
+      }
+    },
+    "syncedUploadFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload files…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传文件…" } }
+      }
+    },
+    "syncedUploadHere": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload here…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传到这里…" } }
+      }
+    },
+    "syncedRename": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rename" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重命名" } }
+      }
+    },
+    "syncedDelete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } }
+      }
+    },
+    "syncedRenameTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rename “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重命名「%@」" } }
+      }
+    },
+    "syncedDeleteTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete “%@”?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除「%@」？" } }
+      }
+    },
+    "syncedDeleteMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "It’s removed from the drive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "会从云盘删除。" } }
+      }
+    },
+    "syncedDeleteFolderMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Its %@ files are removed from the drive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "里面的 %@ 个文件会从云盘删除。" } }
+      }
+    },
+    "syncedSaving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saving your change…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在保存改动…" } }
+      }
+    },
+    "syncedUploading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Uploading %@…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在上传 %@…" } }
+      }
+    },
+    "syncedEditFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The change didn’t go through" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能改动这个文件夹" } }
+      }
+    },
+    "syncedNameTaken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "There’s already “%@” here." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这里已经有「%@」了。" } }
+      }
+    },
+    "syncedNameInvalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "A name can’t contain “/” or start with “.”." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名字不能含「/」，也不能以「.」开头。" } }
+      }
+    },
+    "workbenchQueuedUntilConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ message(s) will be sent once connected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "接上后发送 %@ 条消息" } }
+      }
+    },
+    "cloudTaskInCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在云端" } }
+      }
+    },
+    "locationToHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Run on a remote machine" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在远程主机上运行" } }
+      }
+    },
+    "locationToHostDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Runs in dsh on a machine you added." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在你添加的机器上用 dsh 执行。" } }
+      }
+    },
+    "locationToCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New task in %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在「%@」里新建任务" } }
+      }
+    },
+    "cloudWaitSlow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Slower than usual, still waiting. Keep typing; it sends once connected." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "比平时慢，还在等。可以先写下一句，接上就发。" } }
+      }
+    },
+    "cloudWaitConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting, usually a few seconds. Type now; it sends once connected." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在接上，通常几秒。可以先打字，好了就发。" } }
+      }
+    },
+    "cloudCardContinued": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Handed to the cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "交给云端继续" } }
+      }
+    },
+    "cloudCardConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在接上…" } }
+      }
+    },
+    "cloudCardConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connected. Files and conversation are all here." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已接上，文件和对话都在" } }
+      }
+    },
+    "cloudQuestionTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The Agent is asking" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 想问你" } }
+      }
+    },
+    "cloudQuestionSend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Send" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "发送" } }
+      }
+    },
+    "cloudQuestionAnswerPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Your answer" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "你的回答" } }
+      }
+    },
+    "cloudQuestionOtherPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Or write your own" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "或者自己写" } }
+      }
+    },
+    "modelTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud’s model" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端模型" } }
+      }
+    },
+    "modelHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud’s Agent uses this. The key is stored encrypted and never synced. A separate key with a spending limit is a good idea." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端的 Agent 用它。Key 加密保存，不进同步内容。建议单独建一个有额度上限的 Key。" } }
+      }
+    },
+    "modelKeyKept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saved. Leave empty to keep it" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存，留空就不改" } }
+      }
+    },
+    "modelKeyPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key" } }
+      }
+    },
+    "modelCheckModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型" } }
+      }
+    },
+    "modelCheckCloud": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端" } }
+      }
+    },
+    "modelCheckVersion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Version" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "版本" } }
+      }
+    },
+    "modelVerifying": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Verifying…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在验证…" } }
+      }
+    },
+    "modelSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save and verify" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存并验证" } }
+      }
+    },
+    "cloudSettingsTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Settings · Multi-device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "设置 · 多端接力" } }
+      }
+    },
+    "cloudSettingsDevices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Devices" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "设备" } }
+      }
+    },
+    "cloudSettingsRemove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "移除" } }
+      }
+    },
+    "cloudSettingsFolders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Folders" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件夹" } }
+      }
+    },
+    "cloudSettingsModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud model" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端模型" } }
+      }
+    },
+    "cloudSettingsKeySet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Key set" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 已设置" } }
+      }
+    },
+    "cloudSettingsKeyMissing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No key yet" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有 Key" } }
+      }
+    },
+    "cloudSettingsChange": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Change" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "修改" } }
+      }
+    },
+    "cloudSettingsDone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Done" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "完成" } }
+      }
+    },
+    "cloudSettingsRemoveConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove “%@”?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "移除「%@」？" } }
+      }
+    },
+    "cloudSettingsThisDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台设备 · 当前" } }
+      }
+    },
+    "cloudSettingsLastUsed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Last used %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上次使用：%@" } }
+      }
+    },
+    "cloudResumeList": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pick up" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "接着做" } }
+      }
+    },
+    "cloudComposerPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tell the cloud Agent what to do next…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "告诉云端的 Agent 接下来做什么…" } }
+      }
+    },
+    "cloudDividerBelow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Below runs in the cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "下面在云端运行" } }
+      }
+    },
+    "cloudDividerAbove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Above finished on the computer" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上面在电脑上完成" } }
+      }
+    },
+    "cloudDividerAboveIPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Above finished on the iPad" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上面在 iPad 上完成" } }
+      }
+    },
+    "cloudApprovalNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "You answer on the iPad; the cloud waits." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "你在 iPad 上回答，云端会一直等。" } }
+      }
+    },
+    "cloudErrorSandboxFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud couldn’t start. Nothing was lost." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端没能启动。内容没有丢。" } }
+      }
+    },
+    "cloudStepHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Send the conversation history" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "发送对话历史" } }
+      }
+    },
+    "cloudStepStart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connect in the cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在云端接上" } }
+      }
+    },
+    "cloudAccessHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In the cloud: locking the iPad doesn’t stop it, and it asks here when it needs to" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端运行：锁屏也不影响，需要确认时会在这里询问" } }
+      }
+    },
+    "cloudHostName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cloud" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端" } }
+      }
+    },
+    "cloudControlURL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Server address" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器地址" } }
+      }
+    },
+    "cloudModelBaseURL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Endpoint" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "接口地址" } }
+      }
+    },
+    "cloudModelID": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model ID" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型 ID" } }
+      }
+    },
+    "cloudModelKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API Key" } }
+      }
+    },
+    "cloudApprovalTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud Agent wants to run %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端 Agent 想运行 %@" } }
+      }
+    },
+    "cloudPickDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The Agent sees the whole drive and works where the drive’s Agent is." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 能看到整个云盘，在云盘的 Agent 所在的地方执行。" } }
+      }
+    },
+    "cloudErrorNotConfigured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add a cloud drive first." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有添加云盘。" } }
+      }
+    },
+    "cloudErrorSandboxTimeout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud took too long to start. Nothing was lost; try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端启动太久。内容没有丢，可以重试。" } }
+      }
+    },
+    "cloudErrorNotConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Can’t reach the cloud right now. Trying again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "暂时连不上云端，正在重试。" } }
+      }
+    },
+    "cloudErrorBlocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This task is running elsewhere. Reopen it to see the latest." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个任务正在另一端运行。重新打开即可看到最新内容。" } }
+      }
+    },
+    "cloudErrorRefused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The cloud refused: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "云端拒绝了这次操作：%@" } }
+      }
+    },
+    "handoffAccessHintAuto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent Auto on %@: Claude Code runs everything without asking" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent Auto：%@ 上的 Claude Code 执行任何操作都不再询问" } }
+      }
+    },
+    "handoffAccessHintAsk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Ask on %@: Claude Code only reads and answers" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Ask：%@ 上的 Claude Code 只读文件、回答问题" } }
+      }
+    },
+    "handoffLoginFromSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Filled in from the app's settings: %1$@. It is saved on %2$@ for Claude Code, which calls the Anthropic API with it. If the key or the endpoint belongs to another service, the check below fails; change them here or in Settings." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已填入设置里配置的 Key：%1$@。它会保存到 %2$@ 给 Claude Code 调用 Anthropic 接口；如果这个 Key 或地址来自其他服务，下面的验证会失败，可在这里改，或去设置里改。" } }
+      }
+    },
+    "handoffLoginUseAnyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Use it anyway" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "仍然使用" } }
+      }
+    },
+    "handoffLoginVerifying": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Checking…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在验证…" } }
+      }
+    },
+    "handoffLoginVerifyError": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The key was saved, but a test request failed: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 已保存，但测试请求失败：%@" } }
+      }
+    },
+    "handoffLoginVerifyFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claude Code gave no answer." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Claude Code 没有返回结果。" } }
+      }
+    },
+    "handoffAccessHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running on %@ as Claude Code: it works with the files on that machine and asks here when it needs to" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在 %@ 上由 Claude Code 执行：读写那台机器上的文件，需要确认时在这里问你" } }
+      }
+    },
+    "handoffApprovalAllow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Allow" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "允许" } }
+      }
+    },
+    "handoffApprovalNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "You answer on the iPad; the remote machine waits." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "你在 iPad 上回答，远程那边等着。" } }
+      }
+    },
+    "handoffApprovalTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claude Code on %1$@ wants to run %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 上的 Claude Code 想运行 %2$@" } }
+      }
+    },
+    "handoffCardMigrated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Moved to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已迁移到 %@" } }
+      }
+    },
+    "handoffCardMigrating": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Moving to %@…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在迁移到 %@…" } }
+      }
+    },
+    "handoffCheckingDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting, looking for dsh, starting it and opening a session…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接、查找 dsh、启动它并开一个新会话…" } }
+      }
+    },
+    "handoffCheckingTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Checking %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在检查 %@" } }
+      }
+    },
+    "handoffComposerPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Message the agent on %@…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "发给 %@ 上的 Agent…" } }
+      }
+    },
+    "handoffCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制" } }
+      }
+    },
+    "handoffDivider": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The steps below ran on %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "之后的步骤在 %@ 上执行" } }
+      }
+    },
+    "handoffErrorExit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claude Code stopped with exit code %@." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Claude Code 以退出码 %@ 结束。" } }
+      }
+    },
+    "handoffErrorInterrupted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The move was interrupted before anything ran on the remote machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "迁移在远程机开始运行前被打断了。" } }
+      }
+    },
+    "handoffErrorNoHome": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not find the home folder on the remote machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "找不到远程机上的主目录。" } }
+      }
+    },
+    "handoffErrorNotInstalled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claude Code is not installed on the remote machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "远程机上没有安装 Claude Code。" } }
+      }
+    },
+    "handoffErrorProcessGone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The remote run disappeared without finishing (the machine may have restarted)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "远程那一轮没有结束就消失了（机器可能重启过）。" } }
+      }
+    },
+    "handoffErrorTurnFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The remote run failed." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "远程那一轮失败了。" } }
+      }
+    },
+    "handoffFailedTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not start on this machine" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能在这台主机上开始" } }
+      }
+    },
+    "handoffGiveUp": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Give up" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "放弃" } }
+      }
+    },
+    "handoffHostNotTrusted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connect to it once first (check its fingerprint)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "先连接一次（核对指纹）。" } }
+      }
+    },
+    "handoffInstallBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "To continue there, %@ needs the Claude Code CLI. It is installed once, with the official installer, and needs that machine to reach the internet." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要在远程机上接着跑，需要先在 %@ 上安装 Claude Code CLI。只装这一次，用的是官方安装脚本，需要那台机器能访问外网。" } }
+      }
+    },
+    "handoffInstallButton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Install" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "安装" } }
+      }
+    },
+    "handoffInstallFailedBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The installer on %@ did not finish. The machine may have no internet access, or it needs a proxy." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的安装没有完成。这台机器可能没有外网，或者需要代理。" } }
+      }
+    },
+    "handoffInstallFailedTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not installed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没装上" } }
+      }
+    },
+    "handoffInstallingDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running the official installer…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在运行官方安装脚本…" } }
+      }
+    },
+    "handoffInstallingTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Installing on %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在 %@ 上安装" } }
+      }
+    },
+    "handoffInstallManual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Rather do it yourself? Run the command above in a terminal on %@, then tap Check again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "不想让 app 来装？把上面的命令在 %@ 的终端里跑一遍，再回来点「重新检查」。" } }
+      }
+    },
+    "handoffInstallNoCurl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ has no curl, which the installer needs." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上没有 curl，安装脚本需要它。" } }
+      }
+    },
+    "handoffInstallNoPython": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ has no python3; approvals cannot be forwarded there." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上没有 python3，审批无法转发到 iPad。" } }
+      }
+    },
+    "handoffInstallTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ has no Claude Code" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上没有 Claude Code" } }
+      }
+    },
+    "handoffLoginBaseURLLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API endpoint (optional)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API 地址（可选）" } }
+      }
+    },
+    "handoffLoginBaseURLPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "https://api.anthropic.com" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "https://api.anthropic.com" } }
+      }
+    },
+    "handoffLoginBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The remote machine uses its own Anthropic account. Either save an API key there, or sign in from its terminal." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "远程机用自己的 Anthropic 账号跑模型。可以把 API Key 保存到那台机器，或在它的终端里登录。" } }
+      }
+    },
+    "handoffLoginKeyLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API key, saved on %@ only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API Key，只保存到 %@" } }
+      }
+    },
+    "handoffLoginKeyNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The key is written to ~/.excalidrawz/handoff/settings.json on %@ (readable by you only) and never kept on the iPad." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 写进 %@ 的 ~/.excalidrawz/handoff/settings.json（只有你能读），不会存在 iPad 上。" } }
+      }
+    },
+    "handoffLoginKeyPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "sk-ant-…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "sk-ant-…" } }
+      }
+    },
+    "handoffLoginRecheck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Signed in, check again" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已登录，重新检查" } }
+      }
+    },
+    "handoffLoginSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save and check" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存并验证" } }
+      }
+    },
+    "handoffLoginTerminalNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Or run “claude auth login” in a terminal on %@, then tap “Signed in, check again”." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "或者在 %@ 的终端里运行 claude auth login 登录，再点「我已登录，重新检查」。" } }
+      }
+    },
+    "handoffLoginTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Claude Code on %@ is not signed in" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的 Claude Code 还没登录" } }
+      }
+    },
+    "handoffNotNow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not now" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "先不迁移" } }
+      }
+    },
+    "handoffPickAddHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add a machine…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加主机…" } }
+      }
+    },
+    "handoffPickAnother": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Another machine" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "换一台主机" } }
+      }
+    },
+    "handoffPickNoHosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No machines yet. Add one under 主机." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有主机，先在「主机」里添加一台。" } }
+      }
+    },
+    "handoffPickNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "It checks that machine for dsh first, then starts it with the model from Settings › Model." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "会先检查那台机器上有没有 dsh，再用 设置 › 模型 里的模型启动它。" } }
+      }
+    },
+    "handoffPickTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Run on" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在哪台主机上运行" } }
+      }
+    },
+    "handoffRecheck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Check again" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重新检查" } }
+      }
+    },
+    "handoffScopeSize": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%1$@ files · %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 个文件 · %2$@" } }
+      }
+    },
+    "handoffSegmentLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Where this conversation runs" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话在哪运行" } }
+      }
+    },
+    "handoffSession": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "session %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "会话 %@" } }
+      }
+    },
+    "handoffStepCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy files to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制文件到 %@" } }
+      }
+    },
+    "handoffStepNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Write the handoff note" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导出对话记录" } }
+      }
+    },
+    "handoffStepStart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start Claude Code" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "启动 Claude Code" } }
+      }
+    },
+    "handoffStepStop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop the iPad's turn" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "停止 iPad 上的回合" } }
+      }
+    },
+    "handoffStepStopDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "finished steps kept" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已完成的步骤保留" } }
+      }
+    },
+    "handoffStripReconnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connection lost · %1$@ keeps running · %2$@ min" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接中断 · %1$@ 上仍在运行 · 已 %2$@ 分钟" } }
+      }
+    },
+    "handoffStripRunning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running on %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在 %@ 上运行" } }
+      }
+    },
+    "handoffToolSynced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ files back on the iPad" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 个文件已回到 iPad" } }
+      }
+    },
+    "workbenchMoreTransfers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ more in the transfers panel" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还有 %@ 项，见「传输」面板" } }
+      }
+    },
+    "workbenchMoreHosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ more hosts" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还有 %@ 台主机" } }
+      }
+    },
+    "workbenchCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制" } }
+      }
+    },
+    "workbenchCopyFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't copy “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能复制「%@」" } }
+      }
+    },
+    "workbenchCopyFolderConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy “%1$@” to %2$@?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要把「%1$@」复制到 %2$@ 吗？" } }
+      }
+    },
+    "workbenchCopyDone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copied to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已复制到 %@" } }
+      }
+    },
+    "workbenchStatusCopying": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copying %1$@ · %2$@%%" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在复制 %1$@ · %2$@%%" } }
+      }
+    },
+    "workbenchAddHostBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Back" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "返回" } }
+      }
+    },
+    "workbenchAddHostMissingAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter an address" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请填写地址" } }
+      }
+    },
+    "workbenchAddHostInvalidPort": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Port must be 1–65535" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "端口需在 1–65535 之间" } }
+      }
+    },
+    "workbenchAddHostMissingUsername": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter a user name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请填写用户名" } }
+      }
+    },
+    "workbenchAddHostMissingPassword": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter the password" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "请填写密码" } }
+      }
+    },
+    "workbenchAddHostPasswordInstallRejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@\nThe password may be wrong, or the server may not allow password sign-in. To add the key by hand, put the public key below into the server's ~/.ssh/authorized_keys, then tap Trust and Connect. If the password was mistyped, tap Back to fix it." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@\n可能是密码不对，或者服务器不允许密码登录。如需手动添加，请把下面的公钥加到服务器的 ~/.ssh/authorized_keys，再点「信任并连接」。如果是密码输错了，点「返回」修改。" } }
+      }
+    },
+    "workbenchDeleteRemoteConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete “%1$@” from %2$@? This can't be undone." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要从「%2$@」上删除「%1$@」吗？删除后无法恢复。" } }
+      }
+    },
+    "workbenchDeleteRemoteFolderConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete the folder “%1$@” and everything in it from %2$@? This can't be undone." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要从「%2$@」上删除文件夹「%1$@」及里面的所有内容吗？删除后无法恢复。" } }
+      }
+    },
+    "workbenchDeleteFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't delete “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能删除「%@」" } }
+      }
+    },
+    "workbenchDownloadFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't download “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能下载「%@」" } }
+      }
+    },
+    "workbenchDownloadFolderConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Download “%@” to this iPad?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要把「%@」下载到这台 iPad 吗？" } }
+      }
+    },
+    "workbenchDownloadFolderSize": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "It holds %1$@ files, %2$@ in all." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "里面有 %1$@ 个文件，共 %2$@。" } }
+      }
+    },
+    "workbenchFolderTooManyItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "There are more than %@ items in it. Download smaller folders, or ask the agent to pack it into an archive first." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "里面超过 %@ 项。请分开下载里面的文件夹，或者先让 Agent 打成压缩包。" } }
+      }
+    },
+    "workbenchAutoRefresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Refresh automatically" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "自动刷新" } }
+      }
+    },
+    "workbenchPreparing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Getting “%@” from the host…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在从主机取「%@」…" } }
+      }
+    },
+    "workbenchPrepareFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't get “%@” from the host" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能从主机取到「%@」" } }
+      }
+    },
+    "workbenchShownHostsTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Shown hosts" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示的主机" } }
+      }
+    },
+    "workbenchShownHostsFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Checked machines are listed in Files below, one section each." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "勾选的主机一起显示在下面的文件列表里，各占一段。" } }
+      }
+    },
+    "workbenchChooseHosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Choose which hosts to show" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择要显示的主机" } }
+      }
+    },
+    "workbenchJumpToHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Jump to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "跳到 %@" } }
+      }
+    },
+    "workbenchCollapseHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Collapse %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "收起 %@" } }
+      }
+    },
+    "workbenchExpandHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Expand %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "展开 %@" } }
+      }
+    },
+    "workbenchShowInFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Show in Files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示在「文件」里" } }
+      }
+    },
+    "workbenchStatusConnectingCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ connecting" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 台正在连接" } }
+      }
+    },
+    "workbenchStatusFailedCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ failed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 台连接失败" } }
+      }
+    },
+    "workbenchStatusDisconnectedCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ disconnected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 台未连接" } }
+      }
+    },
+    "workbenchOutputMoreLines": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ more lines — ask the Agent or open the panel for the rest" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还有 %@ 行未显示" } }
+      }
+    },
+    "workbenchQuickLookNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System preview (QuickLook) · rendered on this iPad, offline" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "系统预览（QuickLook）· 在 iPad 上离线渲染，不经过网络" } }
+      }
+    },
+    "workbenchBadgeSystemPreview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System preview · offline" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "系统预览 · 离线" } }
+      }
+    },
+    "workbenchManageHostsEllipsis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Manage hosts…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "管理主机…" } }
+      }
+    },
+    "workbenchRouteMenuFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Whichever route you take, the same host fingerprint is checked." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "不管走哪条路线，都校验同一个主机指纹。" } }
+      }
+    },
+    "workbenchAgentCompacted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Earlier messages were summarized to save space" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "之前的对话已压缩成摘要" } }
+      }
+    },
+    "workbenchToolDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Denied" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已拒绝" } }
+      }
+    },
+    "workbenchToolStopped": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stopped" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已停止" } }
+      }
+    },
+    "workbenchToolFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Failed" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "失败" } }
+      }
+    },
+    "workbenchToolLines": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ lines" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 行" } }
+      }
+    },
+    "workbenchToolEntries": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ items" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 项" } }
+      }
+    },
+    "workbenchToolWritten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Written" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已写入" } }
+      }
+    },
+    "workbenchToolEdited": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Edited" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已修改" } }
+      }
+    },
+    "workbenchToolOpen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "打开 %@" } }
+      }
+    },
+    "workbenchApprovalDeny": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Deny" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "拒绝" } }
+      }
+    },
+    "workbenchAgentBusy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent is working" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 正在处理" } }
+      }
+    },
+    "workbenchCopyMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制" } }
+      }
+    },
+    "workbenchSelectText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Select Text" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择文本" } }
+      }
+    },
+    "workbenchConversationHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Conversation history" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "历史对话" } }
+      }
+    },
+    "workbenchNoConversationHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No conversations yet" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有对话" } }
+      }
+    },
+    "workbenchUntitledConversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Untitled conversation" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未命名对话" } }
+      }
+    },
+    "workbenchDeleteConversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } }
+      }
+    },
+    "workbenchDeleteConversationTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete this conversation?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除这个对话？" } }
+      }
+    },
+    "workbenchDeleteConversationMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "All messages in “%@” will be deleted. This can't be undone." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "「%@」的所有消息都会删除，删除后无法恢复。" } }
+      }
+    },
+    "workbenchNewConversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New conversation" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新对话" } }
+      }
+    },
+    "workbenchQueuedCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ more message(s) will be sent after this reply" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这次回复结束后还会发送 %@ 条消息" } }
+      }
+    },
+    "workbenchRemoveMention": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "移除 %@" } }
+      }
+    },
+    "workbenchStatusShortConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已连接" } }
+      }
+    },
+    "workbenchStatusShortFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Can't connect" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接失败" } }
+      }
+    },
+    "workbenchRoute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Route: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "路线：%@" } }
+      }
+    },
+    "workbenchRootHome": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Home folder (~)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主目录（~）" } }
+      }
+    },
+    "workbenchRootSystem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Whole disk (/)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "根目录（/）" } }
+      }
+    },
+    "workbenchFolderOptions": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Folder options" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件夹选项" } }
+      }
+    },
+    "workbenchComposerHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Return to send · Shift + Return for a new line" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Return 发送 · Shift + Return 换行" } }
+      }
+    },
+    "workbenchSend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Send" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "发送" } }
+      }
+    },
+    "workbenchStop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stop" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "停止" } }
+      }
+    },
+    "workbenchAgentHeroTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "What should we do on %@?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "要在 %@ 上做点什么？" } }
+      }
+    },
+    "workbenchAgentTry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Try" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "试试" } }
+      }
+    },
+    "workbenchSuggestRemote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what's running on this machine and summarize the services"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看这台机器上跑着哪些服务，整理一份清单"
+          }
+        }
+      }
+    },
+    "workbenchSuggestRemoteSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read configs → check status once you confirm → summarize"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读配置文件 → 你确认后查看运行状态 → 汇总给你"
+          }
+        }
+      }
+    },
+    "workbenchSuggestRemoteStepsReadOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read configs and logs → summarize (read only, no commands)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读配置和日志 → 汇总给你（只读，不执行命令）"
+          }
+        }
+      }
+    },
+    "workbenchStatusBarConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ · SSH / SFTP connected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ · SSH / SFTP 已连接" } }
+      }
+    },
+    "workbenchDownloadBackgroundHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Keeps going in the background. If the system stops it, it picks up from where it left off when you come back." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "切到后台也会继续传。被系统中断时会记下进度，回到前台从断点接着传。" } }
+      }
+    },
+    "workbenchDownloadShareHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "You can also use Share to send it to Files or another app." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "也可以用「分享」发到「文件」App 或其他 App。" } }
+      }
+    },
+    "workbenchAddHostAuthKeyLong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Generate an Ed25519 key on this iPad (recommended)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在 iPad 上生成 Ed25519 密钥（推荐）" } }
+      }
+    },
+    "workbenchDeleteLocal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } }
+      }
+    },
+    "workbenchAgentInputPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Tell the agent what to do next…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "告诉 Agent 接下来做什么…" } }
+      }
+    },
+    "remoteNetworkRefused": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The connection was refused: nothing is listening for SSH on this port. Check the port number, or make sure sshd is running." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "对方拒绝连接：这个端口上没有 SSH 服务。检查端口号，或确认 sshd 正在运行。" } }
+      }
+    },
+    "remoteNetworkHandshakeTimedOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The port answered, but no SSH login finished within 10 seconds. Is it really an SSH port (not HTTP, a proxy or a Cloudflare tunnel)? A very slow network, or sshd doing a reverse DNS lookup (UseDNS yes), can also cause this." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "端口能连上，但 10 秒内没有完成 SSH 登录。确认这个端口真的是 SSH（不是 HTTP、代理或 Cloudflare 隧道）；网络太慢、或服务器 sshd 开了反向 DNS 查询（UseDNS yes）也会这样。" } }
+      }
+    },
+    "remoteNetworkLocalNetworkPermission": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Can't reach this local address. Check that DSH-iPad is allowed in Settings › Privacy & Security › Local Network, and that the iPad is on the same Wi-Fi as the machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连不上这个局域网地址。请到「设置 › 隐私与安全性 › 本地网络」确认已允许 DSH-iPad，并确认 iPad 和这台机器在同一个 Wi-Fi 下。" } }
+      }
+    },
+    "remoteNetworkNoCommonAlgorithm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connected, but the server and the app share no encryption or key-exchange algorithm. The server may only allow algorithms the app doesn't support yet (for example chacha20-poly1305 only, or an RSA host key with SHA-2 only)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已连上服务器，但双方没有共同支持的加密或密钥交换算法。服务器可能只开了 App 暂不支持的算法（例如只允许 chacha20-poly1305，或只有 RSA 主机密钥且只接受 SHA-2 签名）。" } }
+      }
+    },
+    "remoteNetworkNotSSH": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Something answered on this port, but it isn't an SSH server. Check the port number." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个端口上有服务在响应，但不是 SSH。请检查端口号。" } }
+      }
+    },
+    "remoteNetworkTimedOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Timed out: the address can't be reached, or a firewall is blocking it." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接超时：地址不通，或者被防火墙拦住了。" } }
+      }
+    },
+    "remoteNetworkUnreachable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Can't reach this address from the iPad right now. Is it on the same network, or does it need Tailscale or a VPN?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "iPad 现在到不了这个地址。是不是不在同一个网络，或者需要先开 Tailscale / VPN？" } }
+      }
+    },
+    "remoteNetworkUnknownHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't find this host name. Check the spelling." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "找不到这个主机名，请检查拼写。" } }
+      }
+    },
+    "workbenchAgentAccess": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Assistant access" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 权限" } }
+      }
+    },
+    "workbenchCopySSHCommand": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy SSH Command" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制 SSH 命令" } }
+      }
+    },
+    "workbenchSSHCommandHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The same machine from a terminal:" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在终端里连接同一台机器：" } }
+      }
+    },
+    "remoteAccessFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Full access" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "完全访问" } }
+      }
+    },
+    "remoteAccessConfirmCommands": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Confirm commands" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "执行前确认" } }
+      }
+    },
+    "remoteAccessReadOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read only" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只读" } }
+      }
+    },
+    "remoteAccessFullDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent changes files in this account's home folder and runs commands there without asking; anything outside the home folder asks first. In Agent Auto nothing asks." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 可以直接改这个账户主目录里的文件、在里面执行命令；要动主目录以外的东西会先问你。输入框选 Agent Auto 时什么都不问。" } }
+      }
+    },
+    "remoteAccessConfirmCommandsDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent reads freely, but writing a file or running a command that changes something asks first, even in Agent Auto. This iPad and any Mac connected to this machine can answer; the first answer counts." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 可以直接读文件；写文件、执行会改动东西的命令，都要先确认，Agent Auto 也一样。这台 iPad 和连着这台主机的 Mac 都能确认，谁先点算谁的。" } }
+      }
+    },
+    "remoteAccessReadOnlyDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent can only read files on this machine. Writing files and commands that change something are refused without asking." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 只能读这台机器上的文件；写文件、会改动东西的命令一律拒绝，不会问你。" } }
+      }
+    },
+    "remoteErrorKeychain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't use the keychain (status %@)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法使用钥匙串（状态 %@）。" } }
+      }
+    },
+    "remoteErrorNoAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This host has no address." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台主机没有填写地址。" } }
+      }
+    },
+    "remoteErrorHostKeyNotTrusted": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The host's fingerprint hasn't been checked yet. Add the host again to verify it." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有核对这台主机的指纹，请重新添加主机并核对。" } }
+      }
+    },
+    "remoteErrorHostKeyMismatch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The host key changed: expected %1$@, but the server presented %2$@. The connection was stopped. If the server was reinstalled, remove the host and add it again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主机密钥变了：应为 %1$@，服务器给出的是 %2$@。已停止连接。如果服务器重装过，请删除这台主机后重新添加。" } }
+      }
+    },
+    "remoteErrorAuthenticationFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Login failed: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "登录失败：%@" } }
+      }
+    },
+    "remoteErrorConnectFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't connect: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接失败：%@" } }
+      }
+    },
+    "remoteErrorNotConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not connected to this host." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没有连接到这台主机。" } }
+      }
+    },
+    "remoteErrorPermissionDenied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The server refused: no permission to write here." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器拒绝了：没有权限写入这里。" } }
+      }
+    },
+    "remoteErrorNoSuchFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "It isn't on the server anymore." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器上已经没有这一项了。" } }
+      }
+    },
+    "remoteErrorCommandTimedOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The command didn't finish within %@ seconds. Run long commands with background set to true." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "命令在 %@ 秒内没有结束。长时间运行的命令请把 background 设为 true。" } }
+      }
+    },
+    "remoteErrorMissingPassword": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No password is saved for this host." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台主机没有保存密码。" } }
+      }
+    },
+    "remoteErrorHostKeyUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The server didn't present a host key." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务器没有返回主机密钥。" } }
+      }
+    },
+    "remoteTransferPausedInBackground": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Paused when the app went to the background. Tap Resume to continue." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "App 切到后台时暂停了，点「继续」接着传。" } }
+      }
+    },
+    "remoteStatusConnectionLost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connection lost, reconnecting…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接断了，正在重连…" } }
+      }
+    },
+    "remoteCommandRunning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Running…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在执行…" } }
+      }
+    },
+    "remoteCommandSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "exit %1$@ · %2$@ lines of output" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "退出码 %1$@ · %2$@ 行输出" } }
+      }
+    },
+    "workbenchPreviewUnsupportedImage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This image format can't be previewed. Download it to open it in another app." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这种图片格式无法预览，可以下载后用其他 App 打开。" } }
+      }
+    },
+    "workbenchPreviewBrokenPDF": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The PDF couldn't be opened." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法打开这个 PDF。" } }
+      }
+    },
+    "workbenchPreviewBinaryHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This file can't be previewed. Download it to the iPad to open it in another app." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个文件无法直接预览，可以下载到 iPad 后用其他 App 打开。" } }
+      }
+    },
+    "workbenchPreviewTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The file is too large to preview (%@). Download it to the iPad instead." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件太大（%@），无法直接预览，可以下载到 iPad。" } }
+      }
+    },
+    "workbenchPreviewFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't load this file" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "无法加载这个文件" } }
+      }
+    },
+    "workbenchRetry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Try Again" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "重试" } }
+      }
+    },
+    "workbenchTableCut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Showing the first %@ rows only." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只显示了前 %@ 行。" } }
+      }
+    },
+    "workbenchTableSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%1$@ rows · %2$@ columns" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 行 · %2$@ 列" } }
+      }
+    },
+    "workbenchModePreview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Preview" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "预览" } }
+      }
+    },
+    "workbenchModeSource": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Source" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "源码" } }
+      }
+    },
+    "workbenchWebSandboxNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Scripts and network access are off." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已关闭脚本和网络访问。" } }
+      }
+    },
+    "workbenchWebUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The safe preview could not start. Switch to Source to read the file." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "安全预览无法启动，请切换到「源码」查看。" } }
+      }
+    },
+    "workbenchMediaUnsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "iPadOS can't play this format. Download it to open it in another app." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "iPadOS 无法播放这种格式，下载后用其他 App 打开。" } }
+      }
+    },
+    "workbenchArchiveInvalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This doesn't look like a valid archive." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个压缩包格式不正确，或者已损坏。" } }
+      }
+    },
+    "workbenchArchivePartial": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Only part of the archive is listed." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只列出了压缩包的一部分内容。" } }
+      }
+    },
+    "workbenchArchiveEmpty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The archive is empty." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "压缩包是空的。" } }
+      }
+    },
+    "workbenchArchiveSummary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%1$@ files · %2$@ unpacked · archive %3$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 个文件 · 解压后 %2$@ · 压缩包 %3$@" } }
+      }
+    },
+    "workbenchPreviewLongLines": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Lines longer than 8,000 characters are cut." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "超过 8000 个字符的行已截断显示。" } }
+      }
+    },
+    "workbenchCodeFind": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Find" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "查找" } }
+      }
+    },
+    "workbenchCodePlainText": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Plain text" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "纯文本" } }
+      }
+    },
+    "workbenchCodeLineCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ lines" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 行" } }
+      }
+    },
+    "workbenchPreviewTruncated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Showing the first 512 KB only." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只显示了前 512 KB。" } }
+      }
+    },
+    "workbenchPDFPage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Page %1$@ of %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "第 %1$@ 页，共 %2$@ 页" } }
+      }
+    },
+    "workbenchLogTailHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Showing the last 64 KB (file is %@)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只读取了末尾 64 KB（文件共 %@）。" } }
+      }
+    },
+    "workbenchLogFollow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Follow new lines" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "跟随新内容" } }
+      }
+    },
+    "workbenchDownloadToIPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Download to iPad" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "下载到 iPad" } }
+      }
+    },
+    "workbenchDownloadResumeHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloads in chunks over SFTP and resumes where it stopped if the connection drops." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "通过 SFTP 分块下载，断线后从断点继续。" } }
+      }
+    },
+    "workbenchQuickLook": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Quick Look" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "快速查看" } }
+      }
+    },
+    "workbenchImport": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入…" } }
+      }
+    },
+    "workbenchNewFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New Folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新建文件夹" } }
+      }
+    },
+    "workbenchAddLocalFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加文件" } }
+      }
+    },
+    "workbenchFolderNamePlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Folder name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件夹名称" } }
+      }
+    },
+    "workbenchCreate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Create" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "创建" } }
+      }
+    },
+    "workbenchUntitledFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "untitled folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未命名文件夹" } }
+      }
+    },
+    "workbenchNewFolderFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't create the folder" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能新建文件夹" } }
+      }
+    },
+    "workbenchCantReachHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't reach “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连不上「%@」" } }
+      }
+    },
+    "workbenchFolderNameInvalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Enter a name without “/” or “:” that doesn't start with a dot." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名称不能为空，不能包含「/」或「:」，也不能以「.」开头。" } }
+      }
+    },
+    "workbenchFolderExists": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "“%@” already exists here." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这里已经有「%@」了。" } }
+      }
+    },
+    "workbenchImportInto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Import into “%@”…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "导入到「%@」…" } }
+      }
+    },
+    "workbenchNewFolderIn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New Folder in “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在「%@」中新建文件夹" } }
+      }
+    },
+    "workbenchMoveFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Couldn't move “%@”" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没能移动「%@」" } }
+      }
+    },
+    "workbenchImportFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ items couldn't be added" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "有 %@ 项没能添加" } }
+      }
+    },
+    "workbenchImportUnsupported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This kind of item can't be saved as a file." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这类内容不能存成文件。" } }
+      }
+    },
+    "workbenchShare": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Share" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "分享" } }
+      }
+    },
+    "workbenchModeMenuTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Mode" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模式" } }
+      }
+    },
+    "workbenchModeAgentDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Reads, edits and runs commands; asks you when it needs to" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "读文件、改文件、执行命令，需要时先问你" } }
+      }
+    },
+    "workbenchModeAutoDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Stops asking in this conversation, dangerous commands included" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话里不再询问，危险命令也直接执行" } }
+      }
+    },
+    "workbenchModeAskDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Answers questions only — no commands, no file changes" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只回答问题，不执行命令、不改文件" } }
+      }
+    },
+    "workbenchModeShortcut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hardware keyboard: ⇧ Tab switches modes" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "硬件键盘：⇧ Tab 切换模式" } }
+      }
+    },
+    "workbenchModeButton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Mode: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模式：%@" } }
+      }
+    },
+    "workbenchAutoStrip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent Auto · no more asking, dangerous commands included" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent Auto · 不再询问，危险命令也直接执行" } }
+      }
+    },
+    "workbenchAutoExit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Exit" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "退出" } }
+      }
+    },
+    "workbenchApprovalSwitchToAuto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Switch this conversation to Agent Auto and stop asking" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "本对话切到 Agent Auto，后面不再问" } }
+      }
+    },
+    "workbenchToolAuto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Auto" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "自动" } }
+      }
+    },
+    "workbenchCancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancel" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "取消" } }
+      }
+    },
+    "workbenchResume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Resume" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "继续" } }
+      }
+    },
+    "workbenchDownloadSavedTo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saved to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存到 %@" } }
+      }
+    },
+    "workbenchUploadDone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Uploaded to %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已上传到 %@" } }
+      }
+    },
+    "workbenchUpload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Upload" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "上传" } }
+      }
+    },
+    "workbenchDownload": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Download" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "下载" } }
+      }
+    },
+    "workbenchOpenOnIPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "打开" } }
+      }
+    },
+    "workbenchAddHostConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在连接…" } }
+      }
+    },
+    "workbenchAddHostTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Host" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加主机" } }
+      }
+    },
+    "workbenchAddHostName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "名称" } }
+      }
+    },
+    "workbenchAddHostAddresses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Addresses" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "地址" } }
+      }
+    },
+    "workbenchAddHostPort": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Port" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "端口" } }
+      }
+    },
+    "workbenchAddHostUsername": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "User name" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "用户名" } }
+      }
+    },
+    "workbenchAddHostUsernamePrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Your account on that machine" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "你在这台机器上的用户名" } }
+      }
+    },
+    "workbenchAddHostAddressesFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "You can enter several addresses (LAN, public, Tailscale…) separated by commas. An address can carry its own port (example.com:2222), and you can paste an ssh command such as \"ssh -p 2222 me@example.com\". They are tried in order, and every one must present the same host key. Log in with the account you already use on that machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "可以填多个地址（局域网、公网、Tailscale…），用逗号分开；每个地址可以带自己的端口（example.com:2222），也可以直接粘贴 ssh 命令，比如 “ssh -p 2222 me@example.com”。连接时按顺序尝试，不管走哪个地址都校验同一个主机指纹。用你在这台机器上已有的账户登录。" } }
+      }
+    },
+    "workbenchAddHostAuth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Sign in with" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "认证方式" } }
+      }
+    },
+    "workbenchAddHostAuthPassword": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Password" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "密码" } }
+      }
+    },
+    "workbenchAddHostPublicKeyHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add this public key to ~/.ssh/authorized_keys on the machine:" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "把这把公钥加到这台机器的 ~/.ssh/authorized_keys：" } }
+      }
+    },
+    "workbenchCopied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copied" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已复制" } }
+      }
+    },
+    "workbenchCopyPublicKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy Public Key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制公钥" } }
+      }
+    },
+    "workbenchAddHostInstallKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not installed yet: sign in once with my password and add it for me" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没装公钥：先用一次密码登录，帮我自动装上" } }
+      }
+    },
+    "workbenchAddHostPassword": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Password" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "密码" } }
+      }
+    },
+    "workbenchAddHostKeyFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The private key was created on this iPad and stays in its keychain. It is never exported." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "私钥在这台 iPad 上生成，存在钥匙串里，不会导出。" } }
+      }
+    },
+    "workbenchAddHostPasswordFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The password is kept in the keychain. Switching to the iPad key later is safer." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "密码存在钥匙串里。之后改用 iPad 密钥登录会更安全。" } }
+      }
+    },
+    "workbenchAddHostVerifyIntro": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "First connection to %1$@ (%2$@). Check that this fingerprint matches what the machine prints for:" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "第一次连接 %1$@（%2$@）。请确认下面的指纹，和在这台机器上运行这条命令的输出一致：" } }
+      }
+    },
+    "workbenchAddHostVerifyTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Check the host fingerprint" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "核对主机指纹" } }
+      }
+    },
+    "workbenchAddHostVerifyFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "After you trust it, every connection checks the same fingerprint, whichever address is used. If it ever changes, the app stops and warns you." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "信任之后，不管走哪个地址，每次连接都校验同一个指纹。指纹一旦变化，App 会停止连接并提醒你。" } }
+      }
+    },
+    "workbenchNext": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Next" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "下一步" } }
+      }
+    },
+    "workbenchAddHostTrust": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Trust and Connect" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "信任并连接" } }
+      }
+    },
+    "workbenchAddHostSavedButFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The host was saved, but connecting failed: %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主机已保存，但连接失败：%@" } }
+      }
+    },
+    "workbenchTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Workbench" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "工作台" } }
+      }
+    },
+    "workbenchShowHiddenFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Show Hidden Files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示隐藏文件" } }
+      }
+    },
+    "workbenchRefresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Refresh" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "刷新" } }
+      }
+    },
+    "workbenchSegmentFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Files" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "文件" } }
+      }
+    },
+    "workbenchSegmentHosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Hosts" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "主机" } }
+      }
+    },
+    "workbenchPaneBrowse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Browse" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "浏览" } }
+      }
+    },
+    "workbenchPaneEditor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Editor" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "编辑" } }
+      }
+    },
+    "workbenchToggleSidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Show or Hide Sidebar" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示或隐藏侧栏" } }
+      }
+    },
+    "workbenchStatusConnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connected · %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已连接 · %@" } }
+      }
+    },
+    "workbenchStatusConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在连接…" } }
+      }
+    },
+    "workbenchStatusDisconnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Not connected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "未连接" } }
+      }
+    },
+    "workbenchAddHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add Host" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加主机" } }
+      }
+    },
+    "workbenchRemoteRoot": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Start at" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "起始目录" } }
+      }
+    },
+    "workbenchConnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connect" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连接" } }
+      }
+    },
+    "workbenchEmptyFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This folder is empty." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个文件夹是空的。" } }
+      }
+    },
+    "workbenchFresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "New" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "新" } }
+      }
+    },
+    "workbenchSendToAgent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Send to Assistant" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "发给 Agent" } }
+      }
+    },
+    "workbenchCopyPath": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Copy Path" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "复制路径" } }
+      }
+    },
+    "workbenchHostsFootnote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Drives and hosts with the switch on are listed together in Files, one section each; tapping a card shows it and goes back to Files, and a long press connects, disconnects or removes it (a drive’s settings are there too). Downloads go to Downloads on this device (in the Files app on the iPad). Remote hosts use the account you already have there: the iPad key stays in the keychain, and the fingerprint you checked the first time is verified on every connection. What the assistant may do in each drive and on each host is chosen on its card." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "打开开关的云盘和主机一起显示在「文件」里，各占一段；点一张卡片也会显示它并回到「文件」；长按卡片可以连接、断开或移除，云盘的设置也在这里。下载的文件放在这台设备的 Downloads 里（iPad 上在「文件」App 里能看到）。远程主机用你在那台机器上已有的账户登录：iPad 的私钥存在钥匙串里，第一次核对过的主机指纹每次连接都会校验。Agent 在每个云盘、每台主机上能做什么，在它的卡片上选。" } }
+      }
+    },
+    "workbenchRemoveHostTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove this host?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除这台主机？" } }
+      }
+    },
+    "workbenchRemoveHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Remove Host" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除主机" } }
+      }
+    },
+    "workbenchRemoveHostMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Its address, fingerprint and saved password are removed from this iPad. Nothing changes on the machine itself." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "会从这台 iPad 上删除它的地址、指纹和保存的密码，远程机器本身不受影响。" } }
+      }
+    },
+    "workbenchDisconnect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Disconnect" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "断开" } }
+      }
+    },
+    "workbenchTogglePanel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Show or hide the bottom panel" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "显示或隐藏底部面板" } }
+      }
+    },
+    "workbenchCloseTab": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Close %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "关闭 %@" } }
+      }
+    },
+    "workbenchBadgeRemotePreview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Read-only preview" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只读预览" } }
+      }
+    },
+    "workbenchBadgeLocalFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloaded" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已下载" } }
+      }
+    },
+    "workbenchPanelCommands": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Commands (%@)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "命令记录（%@）" } }
+      }
+    },
+    "workbenchPanelTransfers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Transfers (%@)" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "传输（%@）" } }
+      }
+    },
+    "workbenchClearFinished": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Clear Finished" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "清除已完成" } }
+      }
+    },
+    "workbenchClosePanel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Close panel" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "关闭面板" } }
+      }
+    },
+    "workbenchCommandsHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Every command run on a remote machine is logged here (kept on this iPad)." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在远程主机上执行过的每条命令都记在这里（只保存在这台 iPad 上）。" } }
+      }
+    },
+    "workbenchNoCommands": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No commands yet." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还没有执行过命令。" } }
+      }
+    },
+    "workbenchNoTransfers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No transfers. Open a large file on a remote host to download it, or use “+” to upload files." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没有传输任务。在远程主机上打开大文件可以下载到 iPad，用「+」可以上传文件。" } }
+      }
+    },
+    "workbenchTransferCancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Cancelled" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已取消" } }
+      }
+    },
+    "workbenchRecentFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Recent" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "最近打开" } }
+      }
+    },
+    "workbenchStatusDownloading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Downloading %1$@ · %2$@%%" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在下载 %1$@ · %2$@%%" } }
+      }
+    },
+    "workbenchStatusUploading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Uploading %1$@ · %2$@%%" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在上传 %1$@ · %2$@%%" } }
+      }
+    },
+    "workbenchStatusConnectedCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ connected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 台已连接" } }
+      }
+    },
+    "workbenchStatusSSHConnecting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Connecting to %@…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "正在连接 %@…" } }
+      }
+    },
+    "export": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出"
+          }
+        }
+      }
+    },
+    "generalButtonClose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "settingsAboutBuild": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "构建数"
+          }
+        }
+      }
+    },
+    "settingsLanguageName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Language" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "语言" } }
+      }
+    },
+    "settingsLanguageSystem": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "System" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "跟随系统" } }
+      }
+    },
+    "settingsLanguageSwitchTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Switch language?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "切换语言？" } }
+      }
+    },
+    "settingsLanguageSwitchMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The app will quit to switch languages. Open it again to use the new language." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "切换语言后 App 会退出，再次打开即为新语言。" } }
+      }
+    },
+    "settingsLanguageSwitchQuit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Quit and Switch" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "退出并切换" } }
+      }
+    },
+    "settingsAboutCredits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "An unofficial community client for DeepSeek Harness, not affiliated with DeepSeek. Open source under the MIT License." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "DeepSeek Harness 的非官方社区客户端，与 DeepSeek 无关。以 MIT 许可证开源。" } }
+      }
+    },
+    "settingsAboutName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
+        }
+      }
+    },
+    "settingsAboutVersion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        }
+      }
+    },
+    "settingsAppAppearanceName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App appearance"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App外观"
+          }
+        }
+      }
+    },
+    "settingsAppearanceColorScemeAuto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
+    "settingsAppearanceColorScemeDark": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暗色"
+          }
+        }
+      }
+    },
+    "settingsAppearanceColorScemeLight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "亮色"
+          }
+        }
+      }
+    },
+    "settingsGeneralName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
+          }
+        }
+      }
+    },
+    "settingsName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        }
+      }
+    },
+    "settingsNavigationTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App设置"
+          }
+        }
+      }
+    },
+    "settingsModelName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型" } }
+      }
+    },
+    "modelSettingsTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model for the Agent" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent 用的模型" } }
+      }
+    },
+    "modelSettingsBaseURL": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API address" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "接口地址" } }
+      }
+    },
+    "modelSettingsModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Model" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "模型" } }
+      }
+    },
+    "modelSettingsKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API key" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API Key" } }
+      }
+    },
+    "modelSettingsKeyKept": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Saved; leave empty to keep it" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "已保存，留空不变" } }
+      }
+    },
+    "modelSettingsKeyPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "sk-…" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "sk-…" } }
+      }
+    },
+    "modelSettingsKeySaved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "API key saved in the Keychain" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "API Key 已存进钥匙串" } }
+      }
+    },
+    "modelSettingsKeyDelete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Delete" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "删除" } }
+      }
+    },
+    "modelSettingsSave": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save and check" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存并验证" } }
+      }
+    },
+    "modelSettingsSaveAndSend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Save, send to the cloud and check" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "保存、交给云端并验证" } }
+      }
+    },
+    "modelSettingsFooter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "One address, model and key for every agent: dsh on a remote machine is started with them, and with a cloud drive, saving here gives them to its sandboxes too. The address must speak the Anthropic Messages API (for example https://api.deepseek.com/anthropic); leave out /v1. The key stays in this device's keychain; a remote machine gets it only through the environment of the dsh it starts, never in a config file." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "所有 Agent 共用这一套地址、模型和 Key：远程主机上的 dsh 用它启动；有云盘时，在这里保存也会一并交给云盘的沙箱。地址要支持 Anthropic Messages 接口（例如 https://api.deepseek.com/anthropic），不用写 /v1。Key 存在这台设备的钥匙串里；远程主机只经环境变量交给它启动的 dsh，不写进配置文件。" } }
+      }
+    },
+    "modelSettingsCheckDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Request from this device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "从这台设备发请求" } }
+      }
+    },
+    "modelSettingsKeyRejected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "the key was rejected" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 被拒绝" } }
+      }
+    },
+    "modelSettingsModelNotFound": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "no such model or address" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "找不到这个模型或地址" } }
+      }
+    },
+    "modelSettingsUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "the service answered %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "服务返回 %@" } }
+      }
+    },
+    "modelSettingsInvalidAddress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The address must start with https:// and have no user name, query or fragment." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "地址要以 https:// 开头，不能带用户名、查询参数或 #。" } }
+      }
+    },
+    "modelSettingsKeychainSaveFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not save the key (Keychain %@). Try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 保存失败（钥匙串 %@），请重试。" } }
+      }
+    },
+    "modelSettingsKeychainDeleteFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Could not delete the key (Keychain %@). Try again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Key 删除失败（钥匙串 %@），请重试。" } }
+      }
+    },
+    "cloudMentionOtherFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Only a conversation that runs in “%@” can use this file." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "只有在「%@」里运行的对话能引用这个文件。" } }
+      }
+    },
+    "locationNewTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Where this conversation runs" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话在哪里运行" } }
+      }
+    },
+    "locationUnpicked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Where to run" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "选择运行位置" } }
+      }
+    },
+    "agentHintPickLocation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Pick where this conversation runs first: a remote machine or the cloud drive" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "先选这个对话在哪里运行：远程主机或云盘" } }
+      }
+    },
+    "agentReadOnlyHistory": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This conversation ran on the iPad's own Agent, which is gone. You can read it; carry on in a new conversation." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话是以前在 iPad 本机运行的，现在只能查看。要接着做，开一个新对话。" } }
+      }
+    },
+    "agentStartTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Where should the Agent work?" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "让 Agent 在哪里干活？" } }
+      }
+    },
+    "agentReadOnlyGoneDrive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This conversation belongs to a cloud drive this device no longer has. It can only be read; start a new conversation to carry on." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话属于一个这台设备上已经没有的云盘，现在只能查看。要接着做，开一个新对话。" } }
+      }
+    },
+    "agentStartSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "It runs on a machine you added (in dsh) or in your cloud drive. You see every step, and it asks when it needs a yes." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "它在你添加的机器上（用 dsh）或你的云盘里运行，iPad 显示每一步，需要确认时问你。" } }
+      }
+    },
+    "agentStartAddHostDetail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Any machine you can log in to over SSH." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "任何能用 SSH 登录的机器。" } }
+      }
+    },
+    "agentReadyOnHost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "dsh is ready on %@. It works with the files there and runs commands; what it may do without asking is set by this machine's access level." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的 dsh 已就绪。它在那台机器上读写文件、执行命令；哪些操作要先问你，由这台主机的权限决定。" } }
+      }
+    },
+    "agentMentionOtherMachine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This conversation runs on %@ and can only use files there." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这个对话在 %@ 上运行，只能引用那台机器上的文件。" } }
+      }
+    },
+    "workbenchThisDevice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "This device" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台设备" } }
+      }
+    },
+    "workbenchStatusNoHosts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No machine shown" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "没有显示的主机" } }
+      }
+    },
+    "workbenchNoHostsHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Add a machine you can log in to over SSH; its files show up here, and the Agent can run on it." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "添加一台能用 SSH 登录的机器，它的文件会显示在这里，Agent 也可以在上面运行。" } }
+      }
+    },
+    "dshErrorNotInstalled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "dsh isn't installed on this machine." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "这台机器上没有装 dsh。" } }
+      }
+    },
+    "dshErrorNoModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Fill in the address, model and key in Settings › Model first: the machine's dsh runs on them." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "先在 设置 › 模型 里填好地址、模型和 Key：远程主机上的 dsh 用的就是它们。" } }
+      }
+    },
+    "dshInstallTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ doesn't have dsh" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上没有 dsh" } }
+      }
+    },
+    "dshInstallBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Conversations on %1$@ run in dsh (DeepSeek Harness). Install it there once with npm (it needs Node.js %2$@ or later), then check again:" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "在 %1$@ 上的对话由 dsh（DeepSeek Harness）运行。先在那台机器上用 npm 装一次（需要 Node.js %2$@ 或更新），装好后点「重新检查」：" } }
+      }
+    },
+    "dshNodeTooOld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%1$@ has dsh, but its Node.js is %2$@; dsh needs %3$@ or later. Update Node.js there, then check again." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 上有 dsh，但 Node.js 是 %2$@，dsh 需要 %3$@ 或更新。更新后点「重新检查」。" } }
+      }
+    },
+    "dshInstallNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The app starts dsh on %@ itself, listening only on that machine's own loopback address, with the model from Settings › Model. Your own ~/.dsh is left alone." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "App 会自己在 %@ 上启动 dsh，只监听那台机器自己的回环地址，用 设置 › 模型 里的模型；不会动你自己的 ~/.dsh。" } }
+      }
+    },
+    "dshApprovalTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent on %1$@ wants to run %2$@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%1$@ 上的 Agent 想运行 %2$@" } }
+      }
+    },
+    "dshApprovalNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Every device connected to this machine is asked; the first answer counts. The machine waits." } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "连着这台主机的设备都会收到，谁先回答算谁的；那边会一直等。" } }
+      }
+    },
+    "dshInboxCaption": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "From a conversation on another device · %@" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "来自另一台设备上的对话 · %@" } }
+      }
+    },
+    "dshInboxMore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "%@ more waiting" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "还有 %@ 个在等" } }
+      }
+    },
+    "dshHintLocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent on %@ only reads files; it changes nothing" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的 Agent 只读文件，不会改动任何东西" } }
+      }
+    },
+    "dshHintConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent on %@ reads freely; anything that changes something asks first, here or on another device connected to it" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的 Agent 直接读文件；改动任何东西前都会先问，在这里或连着这台主机的其他设备上确认" } }
+      }
+    },
+    "dshHintWorkspace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "The agent on %@ changes files in your home folder freely; anything outside it asks first" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "%@ 上的 Agent 可以直接改主目录里的文件；动主目录以外的东西会先问你" } }
+      }
+    },
+    "dshHintFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Agent Auto: the agent on %@ no longer asks before anything" } },
+        "zh-Hans": { "stringUnit": { "state": "translated", "value": "Agent Auto：%@ 上的 Agent 做任何操作都不再询问" } }
+      }
+    }
+  },
+  "version": "1.0"
+}

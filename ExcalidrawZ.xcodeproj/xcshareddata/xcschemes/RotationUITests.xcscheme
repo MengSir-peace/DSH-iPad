@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2600" version="1.7">
+  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+    <Testables>
+      <TestableReference skipped="NO" useTestSelectionWhitelist="YES">
+        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="397E466D295838D0003B824B" BuildableName="ExcalidrawZUITests.xctest" BlueprintName="ExcalidrawZUITests" ReferencedContainer="container:ExcalidrawZ.xcodeproj"/>
+        <SelectedTests>
+          <Test Identifier="RotationUITests"/>
+        </SelectedTests>
+      </TestableReference>
+    </Testables>
+  </TestAction>
+</Scheme>

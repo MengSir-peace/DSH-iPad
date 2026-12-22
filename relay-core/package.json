@@ -1,0 +1,10 @@
+{
+  "name": "excalidrawz-relay-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What runs in the cloud drive's sandbox: the agent keeping the drive in OSS, the sync engine, dsh's lock, and the dsh plugin.",
+  "type": "module",
+  "engines": { "node": ">=24.9.0" },
+  "bin": { "relay-agent": "bin/agent.mjs" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+}

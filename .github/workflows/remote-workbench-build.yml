@@ -1,0 +1,112 @@
+# Compile check for the remote workbench branch (iPad simulator, no signing).
+name: Remote workbench build
+
+# Manual only for now: builds and tests run on the office Mac instead.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which build to run
+        type: choice
+        options: [both, ios, macos]
+        default: both
+
+concurrency:
+  group: remote-workbench-build
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    if: inputs.platform != 'macos'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
+          xcodebuild -version
+
+      - name: Placeholders for files kept out of git
+        # Secrets.plist is local-only (.gitignore); an empty stand-in is enough
+        # for a compile check.
+        run: |
+          if [ ! -f Config/Secrets.plist ]; then
+            printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict/></plist>\n' > Config/Secrets.plist
+          fi
+
+      - name: Build for iOS Simulator
+        run: |
+          set -o pipefail
+          defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcodebuild build \
+            -project ExcalidrawZ.xcodeproj \
+            -scheme ExcalidrawZ \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            > build.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -200
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Show resolved packages
+        if: always()
+        run: cat ExcalidrawZ.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-ios
+          path: build.log
+          retention-days: 7
+
+  macos:
+    if: inputs.platform != 'ios'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
+          xcodebuild -version
+
+      - name: Placeholders for files kept out of git
+        run: |
+          if [ ! -f Config/Secrets.plist ]; then
+            printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict/></plist>\n' > Config/Secrets.plist
+          fi
+
+      - name: Build for macOS
+        run: |
+          set -o pipefail
+          defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcodebuild build \
+            -project ExcalidrawZ.xcodeproj \
+            -scheme ExcalidrawZ \
+            -configuration Debug \
+            -destination 'generic/platform=macOS' \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            > build-macos.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build-macos.log | sort -u | head -200
+          grep -q "BUILD SUCCEEDED" build-macos.log
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-macos
+          path: build-macos.log
+          retention-days: 7
