@@ -55,7 +55,7 @@ The same app runs on iPad (full screen, Split View, Slide Over), iPhone, and Mac
    <?xml version="1.0" encoding="UTF-8"?>
    <plist version="1.0"><dict/></plist>
    ```
-4. Open `ExcalidrawZ.xcodeproj` and run the `ExcalidrawZ` scheme.
+4. Open the Xcode project in the repository root and run the app scheme (the first one in the scheme list).
 
 Design notes and the full behaviour of the workbench are in [REMOTE_WORKBENCH.md](REMOTE_WORKBENCH.md) (Chinese).
 

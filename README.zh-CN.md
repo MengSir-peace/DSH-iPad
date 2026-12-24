@@ -55,7 +55,7 @@ DSH-iPad 把 iPad 变成一台真电脑的前台。Agent 不在 iPad 上跑，�
    <?xml version="1.0" encoding="UTF-8"?>
    <plist version="1.0"><dict/></plist>
    ```
-4. 打开 `ExcalidrawZ.xcodeproj`，运行 `ExcalidrawZ` scheme。
+4. 打开仓库根目录下的 Xcode 工程，运行 App 的 scheme（scheme 列表里的第一个）。
 
 工作台的设计说明和完整行为见 [REMOTE_WORKBENCH.md](REMOTE_WORKBENCH.md)。
 
